@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="edge" x1="0" x2=".5" y2="1">
+      <stop stop-color="#fff9c9"/><stop offset=".48" stop-color="#f09219"/><stop offset=".9" stop-color="#c46a0b"/><stop offset="1" stop-color="#ffbb37"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".92" y2=".39">
+      <stop stop-color="#f4a61a"/><stop offset=".19" stop-color="#ffe77d"/><stop offset=".36" stop-color="#fff8a6"/><stop offset=".53" stop-color="#ffce53"/><stop offset=".9" stop-color="#ffb224"/><stop offset="1" stop-color="#ffde67"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".35" y2="1"><stop stop-color="#fffde0"/><stop offset="1" stop-color="#ffe063"/></linearGradient>
+    <path id="shape" d="M26 43h128q9 0 9 9v19q-16 6-16 18t16 18v19q0 9-9 9H26q-9 0-9-9v-19q16-6 16-18T17 71V52q0-9 9-9Z"/>
+    <path id="star" d="m75 60 10 18 21 3-15 15 3 20-19-10-19 10 3-20-15-15 21-3z"/>
+  </defs>
+  <g transform="rotate(-19 90 90)" stroke-linejoin="round">
+    <use href="#shape" y="5" stroke="#c67917" fill="url(#edge)" stroke-width="4"/>
+    <use href="#shape" stroke="#ffec90" fill="url(#paper)" stroke-width="3"/>
+    <path stroke="#df7c0a" stroke-width="3" stroke-dasharray="7 5" d="M119 44v91"/>
+    <path stroke="#fff1a3" stroke-width="3" stroke-linecap="round" fill="none" d="M109 51H27v11m82 65H27v-11m106-58v61"/>
+    <use href="#star" y="3" stroke="#b7620f" fill="#fca716" stroke-width="7"/>
+    <use href="#star" stroke="#fffac2" fill="url(#face)" stroke-width="4"/>
+  </g>
+</svg>

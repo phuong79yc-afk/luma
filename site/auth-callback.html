@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';base-uri 'none';object-src 'none';form-action 'none';frame-src https://oppo-a6t.tail8c718c.ts.net/bot/portal-api.html;img-src 'self' data: https://cdn.discordapp.com;script-src 'self' https://static.cloudflareinsights.com;connect-src 'self' https://cloudflareinsights.com;style-src 'self' 'unsafe-inline'">
+  <script defer src="./deed-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8ff">
+  <title>Xác thực Discord · Luma</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="./luma-tab.png">
+  <link rel="stylesheet" href="./community/site.css">
+  <link rel="stylesheet" href="./gioi-thieu/luma-brand.css?v=chibi12">
+  <script defer src="./identity.js?v=logout2"></script>
+  <script defer src="./icons.js"></script>
+  <script defer src="./community/shell.js?v=dash2"></script>
+  <script defer src="./community/account.js?v=logout2"></script>
+  <link rel="stylesheet" href="./theme.css?v=picker26">
+  <link rel="stylesheet" href="./community/chibi.css?v=13">
+  <script src="./theme.js?v=portrait1"></script>
+  <script src="./language.js?v=lang1"></script>
+  <link rel="stylesheet" href="./identity.css?v=1">
+</head>
+<body data-page="auth-callback">
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header id="header"></header>
+  <main id="main" class="wrap">
+    <div class="account-card">
+      <div class="postcard"><div class="chibi-scene">
+        <img class="chibi-hero" src="./community/chibi-profile.webp" width="840" height="768" alt="Luma và gấu trúc đỏ cầm chìa khóa vàng" fetchpriority="high">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </div></div>
+      <section class="form-side">
+        <h1>Xác thực Discord</h1>
+        <p class="lead" id="lead">Đang xác nhận tài khoản Discord của bạn…</p>
+        <div id="account-actions"><span class="spinner" aria-hidden="true"></span>
+        </div>
+        <p id="message" role="alert"></p>
+      </section>
+    </div>
+    <noscript>Bật JavaScript để sử dụng các tính năng của Luma.</noscript>
+  </main>
+  <footer></footer>
+  <dialog aria-labelledby="modal-name">
+    <button class="round close" aria-label="Đóng"><svg><use href="#close"/></svg></button>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

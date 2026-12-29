@@ -1,0 +1,100 @@
+/* Shared Luma illustrations. Keep the artwork inside each header. */
+.mast:is(.store,.tasks,.library,.join) .mast-copy{width:61%;max-width:61%}
+.mast:is(.store,.tasks,.library,.join) .actions{flex-wrap:wrap}
+.chibi-scene{
+  position:absolute;right:3%;top:5%;width:38%;height:90%;pointer-events:none;
+  display:grid;place-items:center;isolation:isolate;
+}
+.chibi-hero{
+  display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;
+  filter:drop-shadow(0 4px 0 #ffffffc7) drop-shadow(0 10px 10px #1c326625)
+}
+.chibi-scene::before{
+  content:"";position:absolute;z-index:-1;width:122%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff9 0 40%,#fff4 40.3% 49%,transparent 49.5% 59%,#fff6 59.2% 59.6%,transparent 60%);
+}
+[data-theme=dark] .chibi-scene::before{opacity:.24}
+[data-theme=dark] .chibi-hero{filter:drop-shadow(0 2px 0 #a4ccff77) drop-shadow(0 10px 14px #0b1b5366)}
+.postcard .chibi-scene{width:90%;height:88%;right:5%;top:6%}
+.mast.service .mast-copy{width:58%;max-width:58%}
+.mast.service .chibi-scene{right:4%;width:36%}
+#account .join{min-height:clamp(265px,24vw,350px)}
+.store h1 span{color:#285ccd}
+.store::before{background:linear-gradient(110deg,#e5f4fffa 2%,#dfebffd9 43%,#94c6fc6b 100%)}
+.chibi-scene i,.product .art::after{
+  position:absolute;display:block;aspect-ratio:1;
+  clip-path:polygon(50% 0,60% 30%,70% 40%,100% 50%,70% 60%,60% 70%,50% 100%,40% 70%,30% 60%,0 50%,30% 40%,40% 30%);
+}
+.chibi-scene i{width:clamp(14px,2.3vw,38px);left:10%;top:25%;background:#ffb425;rotate:-10deg}
+.chibi-scene i+i{width:clamp(10px,1.6vw,24px);left:85%;top:17%;background:#fff;rotate:12deg}
+.chibi-scene i+i+i{width:clamp(10px,1.5vw,19px);left:91%;top:63%;background:#58b5ff}
+.tasks .chibi-scene i{left:85%;top:75%}
+.tasks .chibi-scene i+i{left:11%;top:70%}
+.product .art,.art:has(.critter){place-items:center;position:relative;isolation:isolate}
+.art:has(.critter)::before{
+  content:"";position:absolute;bottom:5%;width:54%;height:9%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#55416f27,transparent);
+}
+[data-theme=dark] .art:has(.critter)::before{background:radial-gradient(ellipse closest-side,#06091d99,transparent)}
+.product .art::after{content:"";width:15px;left:10%;bottom:28%;background:var(--accent);opacity:.39;rotate:12deg}
+[data-theme=dark] .product .art::after{background:#cfe7ff;opacity:.65}
+.product .art .critter,#modal-body .critter{
+  display:block;position:relative;height:73%;width:78%;max-width:100%;max-height:100%;aspect-ratio:auto;
+  object-fit:contain;margin:8% 0 0;filter:drop-shadow(0 3px 0 #fff9) drop-shadow(0 5px 5px #3d235024);
+}
+.product .art{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.product .art .critter{margin-top:0;top:5%}
+.product .art:has(.ribbon) .critter{height:69%;top:9%}
+#inventory .art .critter{top:0;height:80%}
+#modal-body>.art:has(.critter){height:clamp(150px,28svh,232px);display:flex;justify-content:center;align-items:center}
+#modal-body .art .critter{height:85%;margin:0}
+[data-theme=dark] :is(.product,#modal-body) .art .critter{filter:drop-shadow(0 2px 0 #dbebff5c) drop-shadow(0 6px 6px #060b275e)}
+@media(max-width:970px){
+ .chibi-scene{right:2%;width:37%;height:84%;top:8%}
+ .mast:is(.store,.tasks,.library,.join) .mast-copy{width:62%;max-width:62%}
+ .mast:is(.store,.tasks,.library,.join) .btn{padding-inline:13px}
+ .chibi-scene i{left:5%;top:16%}
+ .chibi-scene i+i{left:89%}
+}
+@media(max-width:760px){
+ .mast:is(.store,.tasks,.library,.join) .actions{gap:6px}
+ .mast:is(.store,.tasks,.library,.join) .btn{padding-inline:10px}
+ .mast:is(.store,.tasks,.library,.join) .btn svg{display:none}
+}
+@media(max-width:620px){
+ .mast:is(.store,.tasks,.library,.join) .mast-copy{max-width:100%;width:100%}
+ .mast:is(.store,.tasks,.library,.join) .mast-copy p{max-width:53%;margin-bottom:20px}
+ .mast:is(.store,.tasks,.library,.join) .mast-copy h1{max-width:55%}
+ .chibi-scene{right:3%;top:7%;height:59%;width:41%}
+ .chibi-scene i{width:13px;left:4%;top:17%}
+ .chibi-scene i+i{left:90%;top:22%}
+ .chibi-scene i+i+i{display:none}
+ .mast:is(.library,.join) .chibi-scene{height:calc(100% - 100px);top:13px}
+ .mast.service .chibi-scene{height:84%;width:38%;top:8%;right:3%}
+ .mast.service .mast-copy :is(h1,.live-label,.actions){max-width:100%}
+ .mast.service .actions{flex-wrap:wrap}
+ #account .join{min-height:0}
+ .join .actions{max-width:100%;flex-wrap:wrap}
+ .join .actions .btn{flex:1}
+ .product .art:has(.ribbon) .critter{height:64%;top:12%}
+ .product .art .critter{height:70%;top:9%}
+ .product .art::after{width:10px;left:7%}
+}
+@media(max-width:380px){
+ .chibi-scene{width:42%;right:2.5%;height:61%;top:8%}
+ .mast:is(.store,.tasks,.library,.join) .btn{padding-inline:5px}
+ .product .art:has(.ribbon) .critter{height:63%;top:13%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .chibi-hero{
+  animation:luma-arrive .48s .08s backwards;
+  transition:transform .38s cubic-bezier(.23,.84,.32,1.1);
+  transform:translateX(calc(var(--pan,0) * 10px)) rotate(calc(var(--pan,0) * 4deg))
+ }
+ .chibi-scene i{animation:chibi-glint 2.4s .55s ease-in-out 2}
+ .chibi-scene i+i{animation-delay:.85s}
+ .chibi-scene i+i+i{animation-delay:1.12s}
+ .product .open-item:is(:hover,:focus-visible) .art::after{animation:chibi-glint .8s ease}
+}
+@keyframes chibi-glint{0%,100%{scale:1}45%{scale:.5;opacity:.5}75%{scale:1.13;opacity:1}}
+

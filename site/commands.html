@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';base-uri 'none';object-src 'none';form-action 'none';frame-src https://oppo-a6t.tail8c718c.ts.net/bot/portal-api.html;img-src 'self' data: https://cdn.discordapp.com;script-src 'self' https://static.cloudflareinsights.com;connect-src 'self' https://cloudflareinsights.com;style-src 'self' 'unsafe-inline'">
+  <script defer src="./deed-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8ff">
+  <link rel="canonical" href="https://luma-bot.pages.dev/commands.html">
+  <meta name="description" content="Tra cứu lệnh của Luma bằng tên, bí danh hoặc chức năng. Lọc lệnh slash, luma và bc theo từng danh mục.">
+  <title>Tra cứu lệnh · Luma</title>
+  <meta property="og:image" content="https://luma-bot.pages.dev/community/chibi-commands.webp">
+  <meta property="og:image:alt" content="Luma soi kính lúp và mở sổ lệnh">
+  <link rel="icon" type="image/png" sizes="128x128" href="./luma-tab.png">
+  <link rel="stylesheet" href="./community/site.css">
+  <script defer src="./identity.js?v=logout2"></script>
+  <script defer src="./icons.js"></script>
+  <script defer src="./community/shell.js?v=dash2"></script>
+  <script defer src="./community/commands-data.js?v=sync81"></script>
+  <script defer src="./community/commands.js?v=sync81"></script>
+  <link rel="stylesheet" href="./theme.css?v=picker26">
+  <link rel="stylesheet" href="./community/chibi.css?v=13">
+  <script src="./theme.js?v=portrait1"></script>
+  <script src="./language.js?v=lang1"></script>
+  <link rel="stylesheet" href="./identity.css?v=1">
+</head>
+<body data-page="commands">
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header id="header"></header>
+  <main id="main" class="wrap">
+    <section class="mast library">
+      <div class="mast-copy">
+        <h1>Tra cứu <span>lệnh</span></h1>
+        <p>Tìm theo tên, bí danh hoặc chức năng. Dùng tiền tố luma hoặc bc.</p>
+        <label class="search"><svg><use href="#search"/></svg><input id="q" type="search" placeholder="Thử luma shop, bc tt, /music…" aria-label="Tìm lệnh"><kbd>/</kbd></label>
+      </div>
+      <div class="chibi-scene">
+        <img class="chibi-hero" src="./community/chibi-commands.webp" width="840" height="700" alt="Luma soi kính lúp và mở sổ lệnh" fetchpriority="high">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </div>
+    </section>
+    <div class="tabs cmd-modes" role="group" aria-label="Kiểu lệnh"><button data-mode="all" aria-pressed="true">Tất cả</button><button data-mode="slash" aria-pressed="false">Lệnh /</button><button data-mode="prefix" aria-pressed="false">Luma · bc</button></div>
+    <div class="command-layout">
+      <aside class="card"><h2>Danh mục</h2><div id="groups" role="group" aria-label="Danh mục lệnh"></div></aside>
+      <section>
+        <div class="split section-head"><h2 id="cmd-title">Tất cả lệnh</h2><span id="result" role="status">Đang tải lệnh…</span></div>
+        <div id="commands" aria-busy="true"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><noscript>Bật JavaScript để tra cứu hoặc gõ luma help trên Discord.</noscript></div>
+        <button id="show-more" class="btn soft" aria-controls="commands" hidden>Xem thêm lệnh <svg><use href="#down"/></svg></button>
+      </section>
+    </div>
+    <noscript>Bật JavaScript để sử dụng các tính năng của Luma.</noscript>
+  </main>
+  <footer></footer>
+  <dialog aria-labelledby="modal-name">
+    <button class="round close" aria-label="Đóng"><svg><use href="#close"/></svg></button>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Shared account control on the public site and both dashboards. */
+.luma-account,.luma-photo,.luma-initial {
+ display:grid;place-items:center;flex:none;border-radius:50%;box-sizing:border-box;
+}
+header .luma-account {
+ width:40px;height:40px;min-height:0;padding:0;margin:0;border:1px solid #bfd1f4;
+ background:#f1f6ff;color:#345bb6;cursor:pointer;position:relative;
+}
+header .luma-account svg{width:20px;height:20px;fill:none}
+[data-theme=dark] header .luma-account{background:#1c3157;color:#e2efff;border-color:#47618c}
+header .luma-account.has-photo{
+ padding:2px;background:linear-gradient(135deg,#7feaff,#538aff 50%,#bb9eff);border:0;
+ box-shadow:0 3px 9px #18285725;
+}
+header .luma-account:focus-visible,.luma-user-panel :focus-visible{outline:3px solid #538aff;outline-offset:3px}
+.luma-photo{width:100%;height:100%;overflow:hidden;position:relative;background:linear-gradient(130deg,#4056c6,#4191f7);color:white}
+.luma-photo img,.luma-initial{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.luma-initial{font:900 1em/1 Nunito,system-ui,sans-serif;color:white}
+#identity .luma-photo,.luma-who .luma-photo,a.identity .luma-photo{width:36px;height:36px}
+a.identity .square:has(.luma-photo){background:none;padding:0}
+#identity{min-width:0;flex-wrap:wrap}
+#username{overflow-wrap:anywhere}
+.luma-user-panel {
+ position:fixed;z-index:1500;box-sizing:border-box;width:min(246px,calc(100vw - 20px));padding:8px;
+ border:1px solid #cedcf1;background:#fff;color:#153268;box-shadow:0 15px 48px #04133129;
+ border-radius:22px;font:800 15px/1.35 Nunito,system-ui,sans-serif;max-height:75dvh;overflow-y:auto;
+}
+.luma-user-panel[hidden]{display:none!important}
+[data-theme=dark] .luma-user-panel{background:#152442;color:#eef6ff;border-color:#3d5580;box-shadow:0 16px 56px #0309198a}
+.luma-who{display:flex;align-items:center;gap:10px;padding:7px 8px 12px;border-bottom:1px solid #84a1c442;margin-bottom:5px}
+.luma-who strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.luma-user-panel .luma-account-link {
+ display:block;box-sizing:border-box;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:14px;
+ text-decoration:none;font:inherit;color:inherit;background:none;cursor:pointer;
+}
+.luma-user-panel .luma-account-link:is(:hover,:focus-visible){background:#73a9ff29}
+header .nav .luma-account:not(.has-photo){display:none}
+#header .nav-bar .luma-account{margin-left:0}
+@media(max-width:1210px){
+ #header .nav-bar,#header .bar,#header .bar .tools{gap:9px}
+ #header .bar nav,#header .nav-bar nav{font-size:14px;gap:10px}
+}
+@media(max-width:680px){
+ header .luma-account{width:35px;height:35px}
+ #header .nav-bar,#header .bar,#header .bar .tools,.topbar .tools{gap:6px}
+ header .nav:has(.has-photo) .small{display:none}
+ #header .nav-bar .dash,#header .tools .btn.dark {
+   display:inline-flex;justify-content:center;align-items:center;gap:0;padding:0;width:36px;height:36px;
+   min-height:36px;font-size:0;flex:0 0 36px;border-radius:50%;
+ }
+ #header .nav-bar .dash svg,#header .tools .btn.dark svg{display:block!important;width:17px;height:17px}
+}
+@media(max-width:385px){
+ #header .bar,#header .bar .tools,#header .nav-bar{gap:4px}
+ #header .nav-bar .brand,#header .bar .brand{gap:0;font-size:0}
+ #header .brand img{width:36px;height:36px}
+}
+@media(max-width:345px){
+ #header .brand img{width:31px;height:31px}
+ #header .bar .tools .round,header .luma-account,#header .theme-toggle{width:31px;height:31px}
+ header .nav:has(.has-photo) .brand span{display:none}
+}
+dialog.luma-auth {
+ width:min(372px,calc(100vw - 36px));box-sizing:border-box;padding:24px 22px 34px;margin:auto;
+ color:#132e66;background:radial-gradient(ellipse at 50% 0,#d2e8ff 0,transparent 75%),#f9fbff;
+ border:1px solid #fff;border-radius:34px;text-align:center;overflow:hidden;
+ box-shadow:0 20px 110px #08173d50;font:800 16px/1.45 Nunito,system-ui,sans-serif;
+}
+dialog.luma-auth::backdrop{background:#07163780;backdrop-filter:blur(9px)}
+[data-theme=dark] dialog.luma-auth{
+ color:#f4f9ff;background:radial-gradient(ellipse at 50% 0,#244a88 0,transparent 74%),#101e3a;
+ border-color:#5874a9;box-shadow:0 22px 108px #0408188a;
+}
+.luma-auth-art{height:148px;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;isolation:isolate}
+.luma-auth-art::before,.luma-auth-art::after{
+ content:"";position:absolute;top:13%;left:19%;width:14px;aspect-ratio:1;
+ background:#ffbe3d;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+}
+.luma-auth-art::after{top:76%;left:auto;right:15%;width:17px;background:#6ca9ff}
+.luma-waving{width:34%;max-width:105px;filter:drop-shadow(0 6px 6px #1554a729)}
+.luma-discord,.luma-success{display:grid;place-items:center;position:relative;box-sizing:border-box}
+.luma-discord{
+ background:linear-gradient(150deg,#7c93ff,#5052ec 76%);width:25%;max-width:78px;aspect-ratio:1;
+ border-radius:32%;color:white;box-shadow:inset 0 2px 2px #ffffff52,0 8px 18px #3842da3b;
+}
+.luma-discord svg{height:64%;width:64%;fill:white}
+.luma-trail{display:flex;gap:6px}
+.luma-trail i{width:7px;height:7px;background:#5894fb;border-radius:50%}
+.luma-auth[data-phase=verify] .luma-trail{flex-direction:row-reverse}
+.luma-auth #luma-auth-title{display:block;font:900 clamp(20px,5.9vw,24px)/1.25 Nunito,system-ui,sans-serif;color:inherit;letter-spacing:-.025em}
+.luma-stream{display:block;position:relative;overflow:hidden;width:96px;height:5px;margin:18px auto 0;background:#8cb6ff42;border-radius:6px}
+.luma-stream::after{content:"";position:absolute;inset:0 26%;background:linear-gradient(90deg,#75dbff,#6071fc);border-radius:inherit}
+.luma-success{
+ width:100px;height:100px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#96ebff,#4985ff,#a595ff);
+ box-shadow:0 0 0 9px #599aff1a,0 8px 22px #264ba83b;
+}
+.luma-success .luma-photo{font-size:38px}
+.luma-success svg{position:absolute;bottom:0;right:-3px;background:#109b79;color:#fff;width:25px;height:25px;padding:4px;border:3px solid #fff;box-sizing:content-box;border-radius:50%}
+.luma-handle{display:block;font-size:16px;margin-top:5px;opacity:.8;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) header .luma-account{transition:scale .2s ease,box-shadow .2s}
+ body:not(.paused) header .luma-account:is(:hover,[aria-expanded=true]){scale:1.07;box-shadow:0 0 0 4px #74aafa36}
+ body:not(.paused) .luma-user-panel:not([hidden]),body:not(.paused) dialog.luma-auth[open]{animation:luma-pop-in .23s cubic-bezier(.2,.8,.3,1.15) both}
+ body:not(.paused) .luma-waving{animation:luma-hop 1.3s ease-in-out infinite}
+ body:not(.paused) .luma-discord{animation:luma-hop 1.3s -.65s ease-in-out infinite}
+ body:not(.paused) .luma-trail i{animation:luma-blip .96s infinite}
+ body:not(.paused) .luma-trail i:nth-child(2){animation-delay:.16s}
+ body:not(.paused) .luma-trail i:nth-child(3){animation-delay:.32s}
+ body:not(.paused) .luma-stream::after{animation:luma-relay 1.35s ease-in-out infinite}
+ body:not(.paused) .luma-auth-art::before,body:not(.paused) .luma-auth-art::after{animation:luma-glint 1.15s ease-in-out infinite alternate}
+ body:not(.paused) .luma-auth-art::after{animation-delay:-.58s}
+ .luma-success,.luma-success svg{animation:luma-pop-in .42s cubic-bezier(.25,1.44,.46,1) both}
+ .luma-success svg{animation-delay:.17s}
+ @keyframes luma-pop-in{from{opacity:0;scale:.81;translate:0 7px}to{opacity:1;scale:1;translate:0 0}}
+ @keyframes luma-hop{0%,100%{translate:0 2px;rotate:-3deg}50%{translate:0 -6px;rotate:3deg}}
+ @keyframes luma-blip{0%,60%,100%{opacity:.5;scale:.7}30%{opacity:1;scale:1.2}}
+ @keyframes luma-relay{0%{translate:-105%}100%{translate:210%}}
+ @keyframes luma-glint{from{rotate:-10deg;scale:.65}to{rotate:25deg;scale:1.1}}
+}
+

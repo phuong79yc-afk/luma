@@ -1,0 +1,118 @@
+/* Native server editor inside the Dashboard. Keep the two sets of controls distinct. */
+.editing-server .topbar :is(#access,#updated,#refresh,#preview),.editing-server #notice{display:none!important}
+.editing-server .topbar .tools{margin-left:auto}
+#servers{--paper:#fff;--edge:#dee6f5;--soft:#eff4ff;--muted:#526381;--accent:#315bc9;--success:#087452;--good-bg:#d6f5eb;--warn:#a42445;--write:#fff;--text:#162543;container-type:inline-size;color:var(--text)}
+[data-theme=dark] #servers{--paper:#14213d;--edge:#2f4164;--soft:#202f51;--muted:#b1c4e7;--accent:#a8c9ff;--success:#8af0cc;--good-bg:#123f40;--warn:#ffb4bc;--write:#0d1830;--text:#eff5ff}
+#servers *{min-width:0}
+#servers :is(button,select,input,textarea){font:inherit}
+#servers :is(button,a,select){cursor:pointer}
+#servers button:disabled{cursor:default;opacity:.56}
+#servers :is(h2,h3,p){margin:0}
+#servers :is(.guild-session,.guild-tools,#editor){background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:0 3px 12px #15294805}
+#servers .guild-session{display:flex;align-items:center;gap:15px;padding:16px 20px;margin-bottom:18px}
+#servers .guild-session .btn{margin-left:auto;flex:none}
+#servers .demoFlag b{color:var(--accent);font-weight:950;font-size:17px}
+#servers .demoFlag small{display:block;margin-top:3px;color:var(--muted);font-size:14px}
+#servers #username{overflow-wrap:anywhere}
+#servers #server-notice:not(:empty){position:sticky;top:10px;z-index:2;margin:12px 0;padding:12px 16px;color:var(--accent);border:1px solid var(--edge);border-radius:14px;background:var(--soft);overflow-wrap:anywhere}
+#servers #manage{display:grid;grid-template-columns:clamp(200px,21cqw,248px) minmax(0,1fr);align-items:start;gap:18px}
+#servers .guild-tools{padding:16px}
+#servers .eyebrow{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900;margin-bottom:9px}
+#servers :is(select,textarea,input:not([type=checkbox])){display:block;max-width:100%;width:100%;padding:10px 12px;min-height:43px;border:1px solid var(--edge);border-radius:12px;background:var(--write);color:var(--text)}
+#servers #guild{font-weight:900;background:var(--soft);opacity:1}
+#servers #kinds{display:grid;gap:5px;margin-top:16px}
+#servers #kinds button,#servers .manual{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-align:left;font-weight:850;font-size:14px;color:var(--muted)}
+#servers #kinds button:is(:hover,[aria-pressed=true]){color:var(--accent);background:var(--soft)}
+#servers #kinds img{width:26px;height:26px;object-fit:contain;flex:none}
+#servers .manual{border-top:1px solid var(--edge);margin-top:14px;border-radius:0;padding-top:16px}
+#servers .manual svg{width:16px;height:16px}
+#servers #editor{padding:clamp(14px,2.1cqw,26px);container-type:inline-size;overflow-wrap:anywhere;scroll-margin-top:16px}
+#servers .serverCover{display:flex;isolation:isolate;align-items:center;justify-content:space-between;gap:10px;overflow:hidden;position:relative;padding:22px 26px;border-radius:17px;background:radial-gradient(circle at 87% 95%,#5295f3,transparent 50%),linear-gradient(122deg,#172d70,#334fc6);color:white}
+#servers .serverCover:before{position:absolute;inset:0;content:'';background:radial-gradient(#eef6ff46 1px,transparent 1px) right/19px 19px;mask-image:linear-gradient(90deg,transparent 20%,black);z-index:-1}
+#servers .serverCover small{font-weight:900;letter-spacing:.1em;color:#c2e1ff}
+#servers .serverCover h2{font-size:clamp(24px,4.3cqw,38px);margin:3px 0 10px;font-weight:950;letter-spacing:-.03em;color:white}
+#servers .serverCover img{width:clamp(70px,16cqw,110px);height:auto;rotate:7deg;filter:drop-shadow(0 7px 5px #0003)}
+#servers .metrics{display:flex;gap:7px 18px;flex-wrap:wrap;font-size:14px}
+#servers .metrics b{font-weight:1000}
+#servers h3{margin:22px 0 13px;font-size:20px;font-weight:950}
+#servers .moduleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#servers .moduleCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-content:start;text-align:left;padding:15px;border-radius:15px;background:var(--paper);border:1px solid var(--edge);color:var(--text)}
+#servers .moduleCard:hover{border-color:var(--accent);background:var(--soft)}
+#servers .moduleCard img{width:37px;height:37px}
+#servers .moduleCard small,#servers .channelList small{align-self:center;background:var(--soft);color:var(--muted);border-radius:15px;font-size:12px;padding:4px 9px;text-align:center}
+#servers .moduleCard .active,#servers .channelList .yes{background:var(--good-bg);color:var(--success)}
+#servers .moduleCard b,#servers .moduleCard span{grid-column:1/-1}
+#servers .moduleCard b{font-weight:950;font-size:16px}
+#servers :is(.moduleCard span,.hint,.lockText,.emptyState p){font-size:14px;font-weight:650;color:var(--muted)}
+#servers .fineprint{margin:18px 4px;max-width:96ch}
+#servers .toolHead,#servers .rulePicker{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px;align-items:center}
+#servers .toolHead h2{font-size:24px;letter-spacing:-.03em;font-weight:950}
+#servers .rulePicker b{flex:none}
+#servers .dashGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+#servers .dashForm{display:grid;gap:14px}
+#servers .dashForm label>span{display:block;font-weight:850;font-size:14px;margin-bottom:6px}
+#servers .dashForm label.check{display:flex;align-items:center;gap:10px}
+#servers .check span{margin:0!important}
+#servers input[type=checkbox]{width:18px;height:18px;accent-color:#4665e7}
+#servers input[type=color]{padding:4px}
+#servers textarea{resize:vertical;min-height:130px;font-weight:650;line-height:1.55}
+#servers :is(#tokens,.actions){display:flex;gap:7px;flex-wrap:wrap}
+#servers :is(#tokens button,#reset,.btn.soft,#editor button:not(.moduleCard,.primary)){border-radius:11px;background:var(--soft);color:var(--accent);padding:8px 12px;border:1px solid var(--edge);font-weight:850;font-size:14px}
+#servers #tokens button{padding:6px 9px;font-size:13px}
+#servers #editor button:hover:not(.moduleCard,.primary){border-color:var(--accent)}
+#servers .liveView{padding:16px;border:1px solid var(--edge);border-radius:15px;background:var(--soft);position:sticky;top:18px}
+#servers .preview{color:#f4f5f8;background:#282b32;padding:16px;border-radius:14px;overflow-wrap:anywhere}
+#servers .by{display:flex;gap:7px;align-items:center;font-weight:900;margin-bottom:14px}
+#servers .by img{width:32px;height:32px;border-radius:50%}
+#servers .verified{font-size:10px;background:#566ce9;color:white;padding:2px 5px;border-radius:5px}
+#servers .preview>div:not(.by){white-space:pre-wrap;font-weight:600}
+#servers .preview .embed{background:#1e2026;border-radius:6px;border-left:4px solid #6da3ff;padding:12px}
+#servers .liveView p:not(:empty){margin-top:13px}
+#servers :is(.validation,.lockText){color:var(--warn)}
+#servers .hit{color:var(--success)}
+#servers .actions{margin-top:8px}
+#servers #channelSearch{margin:14px 0}
+#servers .channelList>div{display:grid;grid-template-columns:1fr 85px 85px;gap:8px;padding:12px 0;border-top:1px solid var(--edge);align-items:center}
+#servers .emptyState{text-align:center;padding:30px 0}
+#servers .emptyState img{width:82px}
+#servers .emptyState p{margin:10px auto 20px}
+@container(max-width:700px){
+ #servers .moduleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #servers .dashGrid{grid-template-columns:1fr}
+ #servers .liveView{position:static}
+}
+@container(max-width:810px){
+ #servers #manage{grid-template-columns:1fr}
+ #servers .guild-tools{padding:12px}
+ #servers #kinds{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+ #servers #kinds button{font-size:13px;padding:6px;gap:7px}
+ #servers .manual{display:none}
+}
+@container(max-width:610px){
+ #servers #kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #servers #loginBox{display:grid;gap:10px;padding:13px}
+ #servers #login{width:100%}
+ #servers .serverCover{padding:16px}
+ #servers .serverCover img{position:absolute;right:9px;top:16px;width:50px}
+ #servers .serverCover h2{padding-right:40px}
+ #servers .metrics{font-size:12px;gap:10px}
+ #servers .moduleGrid{grid-template-columns:1fr;gap:9px}
+ #servers .moduleCard{grid-template-columns:32px 1fr auto;gap:4px 8px;padding:12px}
+ #servers .moduleCard img{width:28px;height:28px}
+ #servers .moduleCard b{grid-column:2;grid-row:1;font-size:15px;align-self:center}
+ #servers .moduleCard small{grid-column:3;grid-row:1}
+ #servers .moduleCard span{grid-column:2/-1}
+ #servers .channelList>div{grid-template-columns:1fr 1fr}
+ #servers .channelList b{grid-column:1/-1}
+ #servers .toolHead h2{font-size:21px}
+}
+@media(max-width:560px){
+ .editing-server .topbar h1{font-size:19px}
+ .editing-server .topbar{gap:6px}
+ .editing-server .topbar .tools{gap:4px}
+ #overview .actions .btn{white-space:normal;line-height:1.2;text-align:center}
+}
+
+
+#servers .serverCover .guild-modules-link{display:block;position:relative;z-index:1;margin-top:14px;border:1px solid #ffffff55;border-radius:12px;background:#fff;color:#25478f;font-size:14px;padding:9px 15px;font-weight:900}
+#servers .serverCover .guild-modules-link:hover{background:#e2eeff}

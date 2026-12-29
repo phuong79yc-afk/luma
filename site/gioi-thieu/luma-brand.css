@@ -1,0 +1,103 @@
+/* Starlight mascot with a transparent silhouette. */
+.brand img,.sender img {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #7aacff8c, 0 3px 0 #82affe, 0 6px 12px #285bc62e;
+}
+.brand { color: #112c65 }
+.sky h1 span {
+  color: #155ee6;
+  background-image: linear-gradient(160deg,#123988 8%,#126aff 49%,#0b4bcf 86%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 white) drop-shadow(0 7px 10px #185bca20);
+}
+.sky h1 span svg { fill: #48c5fb }
+.scene .mascot {
+  width: 78%; left: 11%; top: 18.8%; aspect-ratio: 5/4;
+  border-radius: 35%; animation: luma-float 5.8s ease-in-out infinite;
+}
+.scene .mascot img {
+  width: 100%; height: auto; animation: none;
+  filter: drop-shadow(0 5px 0 #fff) drop-shadow(0 16px 18px #14377830);
+}
+.scene::before {
+  content: ""; position: absolute; inset: 7%; z-index: -1;
+  background: radial-gradient(circle,#80bfff6b,transparent 71%);
+}
+.scene .orbit {
+  inset: 33% 1%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 14px #5088f540;
+}
+.scene #greeting:not(:empty) { z-index: 2; bottom: 85%; left: 45%; box-shadow: 0 6px 20px #0b38991a }
+@keyframes luma-float { 0%,100% { translate: 0 1% } 50% { translate: 0 -2% } }
+.paused .scene .mascot { animation-play-state: paused }
+.banner img.luma-emblem {
+  border-radius: 50%;
+  height: auto;
+  width: min(32%,clamp(162px,14vw,205px));
+  aspect-ratio: 1;
+  right: 8%;
+  bottom: 50%;
+  translate: 0 50%;
+  border: 5px solid #e7f6ff;
+  box-shadow: 0 2px 0 #6eb1fc,0 6px 0 #265ed2,0 12px 28px #2354c538;
+}
+@media(max-width:700px) {
+  .scene #greeting:not(:empty) { font-size: 14px; padding: 9px 12px }
+}
+@media(max-width:790px) {
+  .banner img.luma-emblem { right: 4%; width: 142px }
+}
+@media(max-width:640px) {
+  .banner img.luma-emblem { right: 7%; bottom: 68%; width: min(28%,89px); border-width: 3px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene .mascot { animation: none }
+}
+@media(forced-colors:active) { .sky h1 span { -webkit-text-fill-color: currentColor } }
+
+.account-link { color: #163fb4; font-size: 15px; font-weight: 850; text-decoration: underline; text-underline-offset: 4px }
+.guide .luma-cover {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px #12399324;
+}
+.guide .account-link { display: block; margin-top: 14px }
+.postcard img.mascot,.join img.mascot { border-radius:50%; max-width:70%; box-shadow:0 9px 28px #1b39d529 }
+@media(max-width:740px){.postcard img.mascot{width:150px;translate:-50% -50%}}
+@media(max-width:420px){.actions .button{padding-inline:10px;gap:5px;font-size:13px}.actions .button svg{width:17px}}
+
+.more-actions,.play-film,.other-films{display:flex;align-items:center;gap:12px}
+.more-actions{width:100%;flex-wrap:wrap;gap:12px 22px}
+.play-film{color:var(--ink);font-size:15px;font-weight:850;gap:8px;min-height:44px}
+.play-film svg{width:30px;height:30px;border-radius:50%;padding:7px;background:#2467ef;color:#fff;transition:transform .2s}
+.play-film:hover svg{transform:scale(1.12)}
+.play-film small{font-weight:750;color:var(--copy);font-variant-numeric:tabular-nums}
+.more-actions .account-link{font-size:14px;font-weight:750;color:var(--copy);text-decoration:none}
+.more-actions .account-link:hover,.guide p a{text-decoration:underline;text-underline-offset:4px}
+.guide p a{color:var(--accent);font-weight:850}
+.other-films{justify-content:center;gap:6px;font-size:14px;flex-wrap:wrap}
+.other-films a{padding:10px 8px;color:#d7e7ff}
+dialog.tall{width:min(93vw,(100dvh - 132px) * 9 / 16)}
+dialog.tall video{aspect-ratio:9/16}
+dialog video{background:#1556d4;object-fit:contain}
+@media(max-width:740px){
+ .more-actions{justify-content:center;gap:6px 16px}
+ .hero{padding-top:calc(var(--bar) + 18px)}
+ .hero .scene{margin-top:0;width:min(100%,412px)}
+ .hero .actions{margin-top:18px;gap:8px}
+ .hero .live{margin-top:7px;flex-wrap:wrap;justify-content:center}
+ .play-film,.more-actions .account-link{font-size:13px}
+ .play-film svg{width:25px;height:25px;padding:6px}
+ .live{font-size:12px}
+}
+@media(max-width:365px){
+ .hero .actions .button{padding:0 9px;gap:5px;font-size:12px}
+ .play-film small{display:none}
+ .other-films{font-size:12px}
+}

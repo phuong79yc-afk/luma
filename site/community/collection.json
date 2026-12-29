@@ -1,0 +1,222 @@
+{
+  "items": [
+    {
+      "id": "vevang",
+      "name": "Dấu Chân Vàng",
+      "price": 50000,
+      "maxStock": 0,
+      "icon": "paw",
+      "bonus": 0,
+      "description": "Tích dấu chân để nâng hạng VIP hoặc đổi lượt quay.",
+      "art": 15
+    },
+    {
+      "id": "chutiem",
+      "name": "Gấu Trúc Đỏ",
+      "price": 500000,
+      "maxStock": 1,
+      "icon": "panda",
+      "bonus": 10,
+      "description": "Người giữ chìa khóa Chợ Rừng. Chỉ một suất.",
+      "art": 0
+    },
+    {
+      "id": "banhcuonchua",
+      "name": "Hổ Vằn Đầu Đàn",
+      "price": 200000,
+      "maxStock": 3,
+      "icon": "tiger",
+      "bonus": 10,
+      "description": "Canh lối vào rừng tre lúc hoàng hôn.",
+      "art": 1
+    },
+    {
+      "id": "hanhphi",
+      "name": "Cáo Lửa",
+      "price": 150000,
+      "maxStock": 5,
+      "icon": "fox",
+      "bonus": 8,
+      "description": "Dẫn đường bằng chiếc đuôi đỏ rực.",
+      "art": 2
+    },
+    {
+      "id": "banhmi",
+      "name": "Thỏ Tai Hồng",
+      "price": 100000,
+      "maxStock": 0,
+      "icon": "bunny",
+      "bonus": 5,
+      "description": "Nhảy qua vạt cỏ đẫm sương.",
+      "art": 3
+    },
+    {
+      "id": "nuoccham",
+      "name": "Nai Đốm",
+      "price": 100000,
+      "maxStock": 10,
+      "icon": "fawn",
+      "bonus": 3,
+      "description": "Để lại dấu móng bên suối mát.",
+      "art": 4
+    },
+    {
+      "id": "thitquay",
+      "name": "Hải Ly Đắp Đập",
+      "price": 120000,
+      "maxStock": 8,
+      "icon": "beaver",
+      "bonus": 7,
+      "description": "Dựng cầu gỗ cho cả đàn qua suối.",
+      "art": 5
+    },
+    {
+      "id": "giocuon",
+      "name": "Sói Trăng",
+      "price": 90000,
+      "maxStock": 0,
+      "icon": "wolf",
+      "bonus": 6,
+      "description": "Cất tiếng gọi đàn dưới trăng.",
+      "art": 6
+    },
+    {
+      "id": "banhbao",
+      "name": "Mèo Mây",
+      "price": 80000,
+      "maxStock": 0,
+      "icon": "cat",
+      "bonus": 5,
+      "description": "Ngủ cuộn tròn trên cành cao.",
+      "art": 7
+    },
+    {
+      "id": "pho",
+      "name": "Gấu Mật",
+      "price": 70000,
+      "maxStock": 0,
+      "icon": "bear",
+      "bonus": 4,
+      "description": "Đánh hơi tìm mật trong hốc cây.",
+      "art": 8
+    },
+    {
+      "id": "cafe",
+      "name": "Linh Miêu",
+      "price": 60000,
+      "maxStock": 0,
+      "icon": "lynx",
+      "bonus": 3,
+      "description": "Lắng nghe tiếng lá động trong đêm.",
+      "art": 9
+    },
+    {
+      "id": "nemchua",
+      "name": "Gấu Mèo",
+      "price": 75000,
+      "maxStock": 0,
+      "icon": "raccoon",
+      "bonus": 4,
+      "description": "Giấu kho hạt dẻ dưới gốc sồi.",
+      "art": 10
+    },
+    {
+      "id": "comtam",
+      "name": "Koala Mơ Ngủ",
+      "price": 85000,
+      "maxStock": 0,
+      "icon": "koala",
+      "bonus": 5,
+      "description": "Chọn nhành lá êm nhất để ngủ trưa.",
+      "art": 11
+    },
+    {
+      "id": "buncha",
+      "name": "Báo Đốm",
+      "price": 95000,
+      "maxStock": 0,
+      "icon": "leopard",
+      "bonus": 6,
+      "description": "Băng qua đồng cỏ trong chớp mắt.",
+      "art": 12
+    },
+    {
+      "id": "goimon",
+      "name": "Husky Tuyết",
+      "price": 65000,
+      "maxStock": 0,
+      "icon": "husky",
+      "bonus": 3,
+      "description": "Dẫn đoàn qua đèo tuyết.",
+      "art": 13
+    },
+    {
+      "id": "tranmieng",
+      "name": "Rái Cá",
+      "price": 70000,
+      "maxStock": 0,
+      "icon": "otter",
+      "bonus": 4,
+      "description": "Giữ viên sỏi yêu thích bên mình.",
+      "art": 14
+    }
+  ],
+  "quests": [
+    {
+      "id": "msg_10",
+      "text": "Gửi 10 tin nhắn trò chuyện trong {ch}",
+      "period": "daily",
+      "reward": 100,
+      "target": 10
+    },
+    {
+      "id": "msg_40",
+      "text": "Gửi 40 tin nhắn sôi nổi trong {ch}",
+      "period": "daily",
+      "reward": 350,
+      "target": 40
+    },
+    {
+      "id": "daily_1",
+      "text": "Điểm danh bc daily hôm nay",
+      "period": "daily",
+      "reward": 150,
+      "target": 1
+    },
+    {
+      "id": "shop_1",
+      "text": "Ghé thăm bc shop hôm nay",
+      "period": "daily",
+      "reward": 100,
+      "target": 1
+    },
+    {
+      "id": "excl_1",
+      "text": "Dùng /passport, /aura hoặc thêm nhạc bằng /music play",
+      "period": "daily",
+      "reward": 150,
+      "target": 1
+    },
+    {
+      "id": "msg_week",
+      "text": "Gửi 200 tin nhắn trong tuần",
+      "period": "weekly",
+      "reward": 1200,
+      "target": 200
+    },
+    {
+      "id": "daily_week",
+      "text": "Điểm danh bc daily 5 lần trong tuần",
+      "period": "weekly",
+      "reward": 1000,
+      "target": 5
+    },
+    {
+      "id": "shop_week",
+      "text": "Ghé thăm bc shop 5 lần trong tuần",
+      "period": "weekly",
+      "reward": 800,
+      "target": 5
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+/* Luma shared surfaces, across the bot and the static site. */
+:root{color-scheme:light;--night:#0d162c;--tile:#162340;--lift:#202f50;--rim:#304263;--glow:#a9caff}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f0f5ff;--copy:#bac9e5;--line:var(--rim);--link:#a6c7ff;--sheet:var(--night);--cloud:#111e37;--mist:var(--night);--good:#6ce4c2;--bad:#ff9eab}
+header .theme-toggle{width:40px;height:40px;display:inline-grid;place-content:center;flex:none;border-radius:50%;color:#203e76;background:#ffffffb8;border:1px solid #294f9e2e;cursor:pointer;padding:0;transition:background .18s,transform .2s}
+header .theme-toggle:hover{background:white;transform:rotate(12deg)}
+header .theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle:focus-visible{outline:3px solid #1683ff;outline-offset:3px}
+.nav-bar #nav{margin-inline:auto}
+.nav-bar .theme-toggle+.dash{margin-left:0}
+@media(max-width:1080px){#header .nav-bar,.tools{gap:8px}.nav-bar .theme-toggle{margin-left:auto}#header .nav-bar nav{gap:12px}}
+@media(max-width:640px){header .theme-toggle{width:36px;height:36px}header .theme-toggle svg{width:19px;height:19px}.tools .user{display:none}#header .nav-bar{gap:6px}.nav-bar .theme-toggle+.dash{padding-inline:12px}}
+@media(max-width:380px){.nav-bar .brand{font-size:18px;gap:5px}.nav-bar .brand img{width:32px;height:32px}.nav-bar .theme-toggle+.dash{padding-inline:9px}header .nav .brand span{display:none}#header .bar,.bar .tools{gap:5px}#header .brand{gap:6px;font-size:19px}.topbar .tools{gap:4px}.topbar #access span{display:none}.nav-bar .menu{width:32px}}
+/* Chợ Rừng */
+.store::before{background:linear-gradient(110deg,#e6fff7 1%,#e0f5ffe6 41%,#86bbff33)}
+.store h1 span{color:#0d7d75}
+.critter{display:block;height:65%;width:auto;aspect-ratio:1;object-fit:contain;margin-top:14px;filter:drop-shadow(0 8px 8px #31133627);transition:transform .26s}
+.open-item:hover .critter{transform:translateY(-4px) rotate(-5deg) scale(1.05)}
+.product-info{gap:5px}
+.price{font-variant-numeric:tabular-nums;line-height:1.4}
+.price .acorn{width:1.5em;height:1.5em;flex:none}
+.perk,.command small{display:block;color:var(--copy);font-size:14px;line-height:1.4}
+.perk{margin-bottom:7px}
+body[data-page=shop] .product-info .split{gap:4px}
+.cmd-modes{margin-top:24px}
+.cmd-modes+.command-layout{margin-top:16px}
+.command small{margin-top:5px;overflow-wrap:anywhere}
+.command code,.command>div{overflow-wrap:anywhere;min-width:0}
+.quest-row code{font:850 .93em Nunito,sans-serif;color:var(--link)}
+#summary:has(.link){display:flex;flex-direction:column;align-items:stretch;gap:16px}
+#summary:has(.link) :is(.split,.btn){margin-top:0}
+#summary .link{justify-content:center}
+#summary p{color:var(--copy);font-size:15px}
+#summary .price{white-space:nowrap;font-size:14px}
+@media(max-width:1199px){.product-info .go{display:none}.product-info{padding-inline:6px}}
+@media(max-width:720px){.quest-top{align-items:flex-start;flex-direction:column;gap:8px}.quest-top h3{overflow-wrap:anywhere}.quest-head{flex-wrap:wrap}.tags-bar{flex-wrap:wrap}.tags-bar .tabs{flex:1 0 100%}.tabs#filters{gap:5px}.product-info .price{font-size:13px;gap:3px}.product-info .perk{font-size:12px}.product .art .ribbon{left:6px;top:6px;padding:4px 6px;font-size:11px}.product .art .ribbon svg{display:none}.product .art .critter{height:58%;margin-top:23px}}
+@media(max-width:390px){.product-info .price{font-size:12px}.product-info{padding-inline:1px}.product-info strong{font-size:16px}.tabs#filters button{padding-inline:8px}.tags-bar .tabs{flex-wrap:wrap}.product .art .ribbon{font-size:10px}.mast .btn{white-space:normal}#summary .split{gap:5px}}
+/* Night sky and shared navigation */
+[data-theme=dark] body{background:var(--night)}
+[data-theme=dark] :focus-visible{outline-color:#84c8ff}
+[data-theme=dark] ::selection{color:white;background:#3458af}
+[data-theme=dark] :is(header.scrolled,header.expanded,body[data-page] header,header .nav,#header.expanded #nav,header .nav nav.open){background:#101d36f5;color:var(--ink);border-color:var(--line)}
+[data-theme=dark] :is(.brand,.nav .brand small,.nav #lang,.nav .add,.intro p,.mast-copy p,.live,.metric strong){color:var(--ink)}
+[data-theme=dark] :is(.theme-toggle,.watch,.eyebrow,.motion,.discover,#greeting:not(:empty),.skip,.copy,.search,.more,.filters button,.soft,.round,.go,.bookmark,.tabs button,#groups button,.command .round,.icon,.jump,.topbar .icon){background:var(--lift);color:#dfebff;border-color:#405677}
+[data-theme=dark] :is(.theme-toggle:hover,.watch:hover,.soft:hover,.round:hover,.icon:hover,.more:hover,.copy:hover,.bookmark:hover,.jump:hover,.tabs button:hover){background:#2d4270;color:white}
+[data-theme=dark] :is(h1 span,h2 em,.store h1 span,.eyebrow svg,.account-link,nav a[aria-current],nav a:hover,.nav a:hover,.command code,.hint code,.guide code,.guide li::before,.command .round svg,.ready){color:var(--glow)}
+[data-theme=dark] :is(.nav-bar .dash,.btn.dark,.filters button[aria-pressed=true],.tabs button[aria-pressed=true],#groups button[aria-pressed=true],#toast:not(:empty),.toast:not(:empty)){background:#3b5dd6;color:white;border-color:#668aff}
+[data-theme=dark] .sky:has(.hero){background:linear-gradient(0deg,var(--night),transparent 22%),radial-gradient(ellipse at 75% 43%,#2b62b26b,transparent 46%),linear-gradient(120deg,#09142bf7,#10264ae0 65%,#1d3568d4),url(./gioi-thieu/troi-may.webp) center/cover}
+[data-theme=dark] .sky h1 span{background-image:linear-gradient(170deg,#fff,#8fdbff 45%,#5995ff);filter:drop-shadow(0 5px 16px #338eff44)}
+[data-theme=dark] .sky .mascot{filter:drop-shadow(0 20px 44px #2a82ff40)}
+[data-theme=dark] .mast::before,[data-theme=dark] .banner:has(.luma-emblem),[data-theme=dark] .postcard{background:linear-gradient(108deg,#142549fa,#234579d9 63%,#215599a6),url(./gioi-thieu/troi-may.webp) 50% 66%/cover}
+[data-theme=dark] .guide li::before{background:var(--lift)}
+[data-theme=dark] :is(.panel,.card,.command,footer,.account-card,#sidebar,#graph output,.donut div,.ring strong,dialog:not(#movie),.locked-records,.live-label){background:var(--tile);border-color:var(--line);color:var(--ink)}
+[data-theme=dark] :is(.search input,select,dialog input,#pw){color:var(--ink)}
+[data-theme=dark] :is(select,dialog input,#pw){background:var(--lift);border-color:var(--rim)}
+[data-theme=dark] input::placeholder{color:#afbfdf}
+[data-theme=dark] .art{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--accent) 24%,#2e405d),#1d2943)}
+[data-theme=dark] .price{color:#ffd69b}
+[data-theme=dark] .track{background:var(--rim)}
+[data-theme=dark] #summary .ring{background:conic-gradient(#739fff var(--pct),#2d3b5b 0)}
+[data-theme=dark] :is(.save[aria-pressed=true],.bookmark[aria-pressed=true]){color:#ff90b5;background:#512940}
+[data-theme=dark] #sidebar :is(nav a,.back,.identity,nav h2){color:var(--copy)}
+[data-theme=dark] #sidebar :is(nav a[aria-current],nav a:hover,.back:hover,.identity:hover){background:var(--lift);color:white}
+[data-theme=dark] .topbar #updated{color:var(--copy)}
+[data-theme=dark] #manage{--surface:#141f39;--border:#30415f}
+[data-theme=dark] .nav .small{background:#315ce3;color:white}
+/* Daylight palette for the server dashboard. Discord message previews stay dark. */
+:root[data-theme=light]:has(#manage){--ink:#17294e;--bg:#f4f7fe;--panel:#fff;--surface:#fff;--border:#dbe4f5;--edge:#dbe4f5;--quiet:#516186;--blue:#2859bd;--ok:#087356}
+[data-theme=light] #manage,[data-theme=light] #manage .moduleCard,[data-theme=light] #manage #guild,[data-theme=light] .liveView{background:#fff;color:var(--ink);border-color:var(--border)}
+[data-theme=light] #manage .moduleCard:hover,[data-theme=light] #manage #kinds button:hover{background:#edf4ff}
+[data-theme=light] :is(#manage .bar,.summaryBar b,.summaryBar .state,.demoFlag b,#kinds button,.moduleCard b,.moduleCard span,.manual,.demoFlag small,.fineprint,#reset:hover){color:var(--ink)}
+[data-theme=light] .moduleCard small{background:#d9f5eb;color:#106a53}
+[data-theme=light] .moduleCard small.muted{background:#e8edf8;color:#495978}
+[data-theme=light] .serverCover,[data-theme=light] .liveView .preview,[data-theme=light] .serverCover *:not(small){color:white}
+[data-theme=light] #dashboard .btn,[data-theme=light] .summaryBar .btn{background:#2c5acb;color:white;border-color:transparent}
+[data-theme=light] #manage :is(textarea,select,input:not([type=checkbox])){color:var(--ink);border-color:#b8c9e3}
+[data-theme=light] #manage :is(#tokens button,.rulePicker button){background:#e0e9fa;color:#234282}
+@media(prefers-reduced-motion:reduce){header .theme-toggle,.critter{transition:none}header .theme-toggle:hover,.open-item:hover .critter{transform:none}}
+/* Layout details */
+[data-theme=light] #dashboard{--surface:#f4f7fe;--border:#d7e1f5}
+[data-theme=light] #manage aside{background:var(--surface)}
+[data-theme=light] #kinds button:not([aria-pressed=true]):hover{color:#174da9}
+[data-theme=dark] #dashboard .nav .brand{color:white}
+[data-theme=dark] .nav .add{color:white}
+[data-theme=dark] #manage .serverCover{color:white}
+[data-theme=dark] :is(.topics h3 button,.guide summary,.block h2,.block h3){color:var(--ink)}
+[data-theme=dark] .guide p{color:var(--copy)}
+[data-theme=dark] .guide .button.primary{color:white}
+[data-theme=dark] .demo-view img.art{background:none}
+[data-theme=dark] .tabs button[aria-pressed=true]{color:white}
+[data-theme=dark] .search:focus-within{border-color:#99c8ff}
+[data-theme=dark] :is(.account-link,.guide .account-link){color:#a6ceff}
+#summary:has(.link) .btn{display:flex}
+#summary:has(.link) .link{display:flex;width:100%}
+@media(max-width:720px){
+ .mast.library .mascot{width:42%;right:-1%;bottom:27%}
+ .mast.library .mast-copy p{max-width:57%}
+ .tags-bar .tabs#filters{flex:1 1 auto}
+ .tags-bar .bookmark{margin-left:auto;min-width:38px;padding:5px;justify-content:center}
+}
+@media(max-width:440px){
+ .mast.library .mascot{width:43%;bottom:30%;right:0}
+ .tags-bar{position:relative;display:block}
+ .tags-bar .tabs#filters{display:grid;grid-template-columns:1fr 1.1fr 1.35fr;gap:6px}
+ .tags-bar .tabs#filters button:last-child{grid-column:1/3}
+ .tags-bar .bookmark{position:absolute;right:0;bottom:0;width:32%;min-height:39px;max-width:34%;font-size:12px;gap:4px}
+ .tags-bar .bookmark svg{width:17px}
+ .tags-bar .bookmark span{display:inline}
+ .tags-bar .bookmark[aria-pressed=true]{background:#ffdfeb}
+ [data-theme=dark] .tags-bar .bookmark[aria-pressed=true]{background:#512940}
+ .mast .actions .btn svg{display:none}
+}
+@media(max-width:360px){.mast.library .mast-copy p{max-width:55%}.mast.library .mascot{width:41%}.mast .actions .btn{padding-inline:5px}}
+/* Micro-interactions use individual scale/translate, independent of the 3D scene. */
+@keyframes luma-rise{from{opacity:.14;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes luma-arrive{from{opacity:0;scale:.94;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes luma-mark{0%{scale:.78;rotate:-18deg}50%{scale:1.16;rotate:6deg}100%{scale:1;rotate:0deg}}
+@keyframes luma-track{from{scale:0 1}to{scale:1 1}}
+@keyframes luma-turn{from{rotate:-32deg;scale:.65;opacity:.3}to{rotate:0deg;scale:1;opacity:1}}
+@keyframes luma-fade{from{opacity:0}to{opacity:1}}
+@keyframes luma-sweep{from{translate:-150% 0}to{translate:225% 0}}
+@keyframes luma-heart{0%{scale:1}38%{scale:1.42;rotate:-10deg}68%{scale:.93;rotate:5deg}100%{scale:1;rotate:0deg}}
+@keyframes luma-tick{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes luma-ink{from{clip-path:circle(0 at var(--touch-x) var(--touch-y))}to{clip-path:circle(150vmax at var(--touch-x) var(--touch-y))}}
+@keyframes luma-progress{from{--pct:0%}}
+@property --pct{syntax:"<percentage>";inherits:false;initial-value:0%}
+@media(prefers-reduced-motion:no-preference){
+ html.theme-shift::view-transition-old(root){animation:none;mix-blend-mode:normal}
+ html.theme-shift::view-transition-new(root){mix-blend-mode:normal;animation:luma-ink .48s cubic-bezier(.3,.7,.15,1) both}
+ body:not(.paused) :is(.intro,.mast-copy,.form-side,.dashTop)>:is(h1,p,.eyebrow,.actions,.search,.lead,.btn,.account-actions,.live){animation:luma-rise .45s both cubic-bezier(.18,.78,.35,1)}
+ body:not(.paused) :is(.intro,.mast-copy,.form-side)>p{animation-delay:.08s}
+ body:not(.paused) :is(.intro,.mast-copy,.form-side)>:is(.actions,.search){animation-delay:.15s}
+ body:not(.paused) :is(.mast,.postcard)>.mascot{animation:luma-arrive .55s .09s both cubic-bezier(.19,.86,.27,1.12)}
+ body:not(.paused) :is(.demo-view,details[open]>p,.topics article>p,#editor:not([hidden]),#summary .split,#room-state:not(:empty)){animation:luma-rise .28s both}
+ body:not(.paused) .in-view{animation:luma-rise .35s calc(var(--stagger,0) * 38ms) both cubic-bezier(.16,.77,.3,1)}
+ body:not(.paused) .in-view .critter{animation:luma-mark .4s calc(.05s + var(--stagger,0) * 38ms) backwards}
+ body:not(.paused) .quest-row.in-view .track span{transform-origin:left;animation:luma-track .62s .12s cubic-bezier(.2,.7,.1,1) backwards}
+ body:not(.paused) #summary .ring{animation:luma-progress .85s cubic-bezier(.21,.72,.25,1) backwards}
+ body:not(.paused) :is(dialog[open],#toast:not(:empty),.toast:not(:empty),#notice:not(:empty),.nav.open,header.expanded #nav){animation:luma-arrive .25s both}
+ body:not(.paused) dialog[open]::backdrop{animation:luma-fade .22s both}
+ body:not(.paused) dialog[open] .critter{animation:luma-mark .38s}
+ body:not(.paused) :is(.save,.bookmark)[aria-pressed=true] svg{animation:luma-heart .42s both}
+ body:not(.paused) :is(.theme-toggle svg,.moduleCard:hover img,.tabs button[aria-pressed=true],.filters button[aria-pressed=true],#groups button[aria-pressed=true] svg,#kinds button[aria-pressed=true] img){animation:luma-turn .3s}
+ body:not(.paused) .tabs button[aria-pressed=true],body:not(.paused) .filters button[aria-pressed=true]{animation-name:luma-arrive;animation-duration:.23s}
+ body:not(.paused) :is(.command,.quest-row,.metric,.panel,.module,.product){transition:box-shadow .25s,border-color .25s,scale .2s}
+ body:not(.paused) :is(.command,.quest-row,.metric,.panel,.module,.product):hover{border-color:#6c91e4;box-shadow:0 9px 25px #12326717}
+ body:not(.paused) :is(.btn,.button,.dash,.round,.moduleCard,.copy,.bookmark,.open-item,.theme-toggle,nav a,.nav a,.brand img){transition:translate .22s,scale .18s,rotate .2s,background-color .2s,color .2s,box-shadow .2s,transform .2s}
+ body:not(.paused) :is(.btn,.button,.dash,.round,.moduleCard,.copy,.bookmark,.open-item,.theme-toggle,nav a):active{scale:.955}
+ body:not(.paused) .brand:hover img{rotate:-10deg;scale:1.07}
+ body:not(.paused) :is(.button.primary,.mast .btn:not(.soft),#login){isolation:isolate;overflow:hidden;position:relative}
+ body:not(.paused) :is(.button.primary,.mast .btn:not(.soft),#login):hover::after{content:"";position:absolute;inset:-10% auto -10% 10%;width:45%;background:linear-gradient(90deg,transparent,#fff4,transparent);transform:skew(-20deg);pointer-events:none;animation:luma-sweep .68s both}
+ body:not(.paused) :is(.search,select,input,textarea){transition:border-color .18s,box-shadow .22s}
+ body:not(.paused) .search:focus-within{box-shadow:0 0 0 4px #638dff42}
+ body:not(.paused) .search:focus-within svg{animation:luma-turn .3s}
+ body:not(.paused) .copied svg path{stroke-dasharray:26;animation:luma-tick .3s}
+}
+:is(.copy,.round,.btn).copied{color:#116240;background:#d9f9ed;border-color:#79dfb9}
+:is(.copy,.round,.btn).copied svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+body.paused :is(.in-view,.intro>*,.critter,.brand img){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
+
+
+/* Starlight entrance. The overlay is decorative and never intercepts input. */
+@media(prefers-reduced-motion:no-preference){
+ html.luma-loading::before,html.luma-loading::after{
+  content:"";position:fixed;pointer-events:none;z-index:10000;inset:0;
+  animation:luma-loader-exit .22s 2s both;
+ }
+ html.luma-loading::before{
+  background:radial-gradient(ellipse at 50% 50%,#fff,#d9ecff 85%);
+ }
+ html[data-theme=dark].luma-loading::before{
+  background:radial-gradient(ellipse at 50% 50%,#17376b,#0b152c 82%);
+ }
+ html.luma-loading::after{
+  margin:auto;width:min(46vw,196px);height:min(48vw,200px);
+  background:url(./gioi-thieu/luma-chibi.svg) center 30% / 96% auto no-repeat,
+    radial-gradient(circle,#3082ff 4px,transparent 5px) 33% 95% / 14px 16px no-repeat,
+    radial-gradient(circle,#3082ff 4px,transparent 5px) 50% 95% / 14px 16px no-repeat,
+    radial-gradient(circle,#3082ff 4px,transparent 5px) 67% 95% / 14px 16px no-repeat;
+  animation:luma-loader-exit .22s 2s both,luma-wake .44s cubic-bezier(.2,.82,.28,1.35) both,luma-dots .85s ease-in-out infinite;
+ }
+ html.luma-leaving::before,html.luma-leaving::after{animation:luma-loader-exit .22s ease-out both}
+ @keyframes luma-wake{from{scale:.72;translate:0 10px;rotate:-5deg}to{scale:1;translate:0;rotate:0deg}}
+ @keyframes luma-dots{
+  20%{background-position:center 30%,33% 90%,50% 95%,67% 95%}
+  40%{background-position:center 30%,33% 95%,50% 90%,67% 95%}
+  60%{background-position:center 30%,33% 95%,50% 95%,67% 90%}
+ }
+ @keyframes luma-loader-exit{to{opacity:0;visibility:hidden}}
+}
+#commands[aria-busy="true"] .skeleton{height:96px;border-radius:16px;background:linear-gradient(100deg,transparent 25%,#99bbee29,transparent 70%) 100% 0/250% 100%,var(--cloud,#edf2ff)}
+@media(prefers-reduced-motion:no-preference){
+ #commands .skeleton{animation:luma-sweep 1.35s linear infinite}
+ @keyframes luma-sweep{to{background-position:-70% 0}}
+}
+
+/* Match the language switch to the light/dark control, including compact headers. */
+.locale-switch {
+ display:inline-flex;flex:none;align-items:center;gap:2px;padding:3px;
+ border-radius:24px;background:#eef4ff;border:1px solid #b1c9f0;
+ box-sizing:border-box;vertical-align:middle;
+}
+.locale-switch button {
+ appearance:none;border:0;display:grid;place-content:center;height:30px;min-height:30px;
+ width:35px;padding:0;box-shadow:none;border-radius:20px;cursor:pointer;background:transparent;
+ font:900 12px/1 Nunito,"Segoe UI",sans-serif;letter-spacing:.015em;color:#374a78;
+}
+.locale-switch button[aria-pressed=true]{background:#265ad7;color:white;box-shadow:0 2px 5px #152b6a24}
+.locale-switch button:focus-visible{outline:3px solid #e67a11;outline-offset:2px}
+.locale-switch button:not([aria-pressed=true]):hover{background:#bedaff4d}
+[data-theme=dark] .locale-switch{background:#182b50;border-color:#46638c}
+[data-theme=dark] .locale-switch button{color:#d2e2ff}
+[data-theme=dark] .locale-switch button[aria-pressed=true]{background:#99cdff;color:#0c2255}
+body>.locale-switch{position:fixed;right:16px;top:14px;z-index:50}
+.nav-bar>.locale-switch{margin-left:auto}
+.nav-bar>.locale-switch+.theme-toggle{margin-left:0}
+.nav-bar .brand+nav{margin-left:auto}
+header .nav .locale-switch{margin:0}
+@media(max-width:1150px){
+ #header .nav-bar,#header>.bar{gap:10px}
+ #header .bar nav,#header .nav-bar nav{gap:12px;font-size:14px}
+}
+@media(max-width:640px){
+ .locale-switch{padding:2px;gap:0}
+ .locale-switch button{width:31px;height:30px;min-height:30px;font-size:11px}
+ #header .bar,#header .nav-bar,.topbar .tools{gap:6px}
+ .topbar .tools{flex-wrap:wrap}
+}
+@media(max-width:490px){
+ #header .nav-bar .dash,#header .tools .btn.dark{
+   display:inline-flex;justify-content:center;align-items:center;gap:0;padding:0;
+   width:36px;height:36px;min-height:36px;font-size:0;flex:0 0 36px;border-radius:50%;
+ }
+ #header .nav-bar .dash svg,#header .tools .btn.dark svg{display:block!important;width:17px;height:17px}
+ #header .nav-bar .dash{margin-left:0}
+ .nav-bar .menu{width:32px}
+}
+@media(max-width:365px){
+ #header .brand img{width:30px;height:30px}
+ #header .brand{font-size:17px;gap:4px}
+ #header .bar,#header .nav-bar,#header .tools{gap:4px}
+ #header .bar .menu,.nav-bar .menu{width:29px}
+ header .theme-toggle{width:32px;height:32px}
+ .locale-switch button{width:28px}
+ header .nav .brand span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .locale-switch button{transition:background .18s,color .18s,box-shadow .18s}
+}
+
+header .nav .locale-switch button[aria-pressed=true]:not(:disabled){background:#265ad7!important;color:#fff!important}
+[data-theme=dark] header .nav .locale-switch button[aria-pressed=true]:not(:disabled){background:#99cdff!important;color:#0c2255!important}
+@media(max-width:680px){
+ header .nav .small{border-radius:24px;min-height:34px;padding-inline:10px;white-space:nowrap}
+ header .nav .theme-toggle{margin-left:auto}
+ header .nav{gap:6px}
+}
+@media(max-width:369px){header .nav .small{padding-inline:7px;font-size:12px}}
+
+/* Dashboard headings share the page background in both themes. */
+.topbar h1 {font-weight:800;letter-spacing:-.012em}
+[data-theme=light] #sidebar nav h2 {color:#596786}
+[data-theme=dark] #sidebar .badge {color:#dce9ff;background:#304568}
+[data-theme=dark] #sidebar [aria-current] .badge {color:#fff;background:#375695}
+[data-theme=dark] .banner #status {color:#dbe7ff;background:#233656}
+[data-theme=dark] .banner #status[data-state=online] {color:#8bf5d2;background:#113e38}
+[data-theme=dark] .banner #status[data-state=offline] {color:#ffbac5;background:#552135}
+[data-theme=light] .switch[aria-checked=false]::before {background:#74819b}
+#servers .preview .verified {background:#4256c8;color:white}
+
+/* Shared search controls, saved items and compact navigation. */
+[data-theme=light] .search input::placeholder {color:#596786;opacity:1}
+[data-theme=light] .tags-bar .bookmark[aria-pressed=true],
+[data-theme=light] .save[aria-pressed=true] {color:#ad1746}
+@media(max-width:970px){
+  [data-theme=dark] body[data-page] #nav [aria-current] {color:#d9eaff;background:#274574}
+}
+
+/* Shared single-choice fields, including dynamically created editor controls. */
+:root {
+  --pick-bg:#fff; --pick-ink:#1a3056; --pick-line:#c9d7ef;
+  --pick-accent:#3159cb; --pick-hover:#f0f5ff; --pick-chosen:#e3eeff;
+  --pick-focus:#416ce1; --pick-ring:#4272e425; --pick-shadow:#233f7d26;
+}
+:root[data-theme=dark] {
+  --pick-bg:#192946; --pick-ink:#edf4ff; --pick-line:#455d83;
+  --pick-accent:#a9d1ff; --pick-hover:#243b60; --pick-chosen:#2d4975;
+  --pick-focus:#91bfff; --pick-ring:#75afff2b; --pick-shadow:#03091975;
+}
+#servers .guild-tools label.eyebrow {background:none;color:var(--copy)}
+html body select:not([multiple]):not([size]) {
+  color:var(--pick-ink)!important;background-color:var(--pick-bg)!important;
+  border:1px solid var(--pick-line)!important;border-radius:14px!important;
+  text-overflow:ellipsis;min-width:0;
+  transition:border-color .16s,box-shadow .16s,background-color .16s;
+}
+html body select:not([multiple]):not([size]):enabled:hover {border-color:var(--pick-focus)!important}
+html body select:not([multiple]):not([size]):is(:focus-visible,:open) {
+  outline:2px solid transparent!important;outline-offset:2px;
+  border-color:var(--pick-focus)!important;box-shadow:0 0 0 3px var(--pick-ring);
+}
+html body select:disabled {cursor:default}
+html body select[hidden] {display:none!important}
+@supports (appearance:base-select) and selector(::picker(select)) {
+  select:not([multiple]):not([size]),select:not([multiple]):not([size])::picker(select) {appearance:base-select}
+  html body select:not([multiple]):not([size]) {
+    display:inline-flex;align-items:center;justify-content:space-between;
+    gap:10px;line-height:1.4;padding-inline:13px;font-weight:750;
+    white-space:nowrap;
+  }
+  #servers #manage select:not([multiple]):not([size]) {display:flex;font-weight:750}
+  select:not([multiple]):not([size])::picker-icon {
+    content:"";flex:none;width:8px;height:8px;margin:-4px 3px 0 1px;
+    border:solid var(--pick-accent);border-width:0 2px 2px 0;
+    transform:rotate(45deg);transition:transform .18s;
+  }
+  select:not([multiple]):not([size]):open::picker-icon {transform:translateY(4px) rotate(225deg)}
+  select:not([multiple]):not([size])::picker(select) {
+    box-sizing:border-box;inline-size:max(210px,anchor-size(width));min-inline-size:0;
+    max-inline-size:calc(100vw - 24px);max-block-size:min(340px,48dvh);
+    margin-block:7px;padding:6px;background:var(--pick-bg);color:var(--pick-ink);
+    border:1px solid var(--pick-line);border-radius:17px;
+    box-shadow:0 14px 38px var(--pick-shadow),0 3px 9px var(--pick-shadow);
+    overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    scrollbar-color:var(--pick-line) transparent;
+    font:inherit;
+  }
+  select:not([multiple]):not([size]) option {
+    display:flex;align-items:center;gap:12px;min-height:40px;padding:9px 12px;
+    font:inherit;font-weight:650;line-height:1.4;white-space:normal;overflow-wrap:anywhere;
+    color:var(--pick-ink);background:transparent;border-radius:11px;cursor:pointer;
+  }
+  select option+option {margin-block-start:2px}
+  select:not([multiple]):not([size]) option:checked {
+    background:var(--pick-chosen);color:var(--pick-accent);font-weight:850;
+  }
+  select option::checkmark {order:1;margin-inline-start:auto;content:"✓";font-weight:900;color:var(--pick-accent)}
+  select:not([multiple]):not([size]) option:enabled:hover {background:var(--pick-hover)}
+  select:not([multiple]):not([size]) option:focus-visible {outline:2px solid var(--pick-focus);outline-offset:-2px}
+  select:not([multiple]):not([size]) option:disabled {opacity:.6;cursor:default}
+  @media (max-width:640px) {
+    select:not([multiple]):not([size]) option {min-height:44px}
+    html body select:not([multiple]):not([size]) {gap:7px;padding-inline:10px}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    select:open::picker(select) {animation:luma-picker-in .14s ease-out}
+    @keyframes luma-picker-in {from{opacity:0;translate:0 3px}to{opacity:1;translate:0 0}}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body select:not([multiple]):not([size]),select::picker-icon {transition:none}
+}
+
+
+
+
+/* Keep the mobile grid within its container when a long name is selected. */
+#servers .guild-tools, #servers .serverCover > div {min-inline-size:0}
+#servers .serverCover h2 {overflow-wrap:anywhere}
+html body select:not([multiple]):not([size]) {overflow:hidden}
+@supports (appearance:base-select) {
+  html body :is(#guild,#scope-select,#servers select):not([multiple]):not([size]) {
+    white-space:normal;overflow-wrap:anywhere;height:auto;min-height:43px;padding-block:10px;
+  }
+}
