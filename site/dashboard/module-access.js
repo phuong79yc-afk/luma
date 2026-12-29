@@ -10,10 +10,10 @@
   let bridge, account='', phase='waiting', version=0
   const messages={
     waiting:['Đang kết nối với Luma…','Connecting to Luma…'],
-    guest:['Đăng nhập để xem trạng thái từng máy chủ. Chỉ chủ bot được bật hoặc tắt mô-đun.','Sign in to view server status. Only the bot owner can switch modules on or off.'],
+    guest:['Đăng nhập để xem trạng thái từng máy chủ.','Sign in to view server status.'],
     verifying:['Đang xác minh chủ ứng dụng trên Discord…','Verifying application ownership with Discord…'],
     owner:['Thay đổi áp dụng cho tất cả máy chủ và vẫn giữ sau khi bot khởi động lại.','Changes affect all servers and survive restarts.'],
-    denied:['Chỉ chủ bot được bật hoặc tắt mô-đun, kể cả trên từng máy chủ.','Only the bot owner can change modules, including on individual servers.'],
+    denied:['Bạn có quyền xem trạng thái mô-đun.','You can view module status.'],
     expired:['Phiên đã hết hạn. Đăng nhập lại để điều khiển mô-đun.','Session expired. Sign in again to manage modules.'],
     cancelled:['Bạn đã hủy xác minh. Chưa thay đổi mô-đun nào.','Verification cancelled. No modules were changed.'],
     error:['Không xác minh được quyền. Vui lòng thử lại.','Unable to verify access. Please try again.'],
@@ -43,7 +43,7 @@
       toggle.setAttribute('aria-describedby','module-access-note')
     }
   }
-  function set(next){phase=next;render()}
+  function set(next){phase=next;if(typeof drawModules==='function')drawModules();else render()}
   async function verify(){
     if(!bridge||!account||demo)return
     const current=++version

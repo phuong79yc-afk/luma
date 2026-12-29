@@ -182,7 +182,8 @@ function drawModules() {
     }
     control.dataset.module = item.name;
     control.onclick = () => promptAction('module',item);
-    top.append(square(icon,color),control);
+    top.append(square(icon,color));
+    if(window.lumaModuleAccess?.authorized()&&!item.readOnly)top.append(control);
     const meta = element('div','mod-info');
     meta.append(element('span',item.enabled ? 'on' : '',item.locked ? control.title : item.enabled ? 'Đang bật' : 'Đã tắt'));
     const count=directoryCounts?.get(item.name) ?? item.commandCount; if(item.enabled&&Number.isFinite(count))meta.append(element('span','',count+' lệnh'));

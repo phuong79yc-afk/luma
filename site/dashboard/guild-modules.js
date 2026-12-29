@@ -11,7 +11,7 @@
   let bridge, guilds=[], id='', revision=0, modules=[], phase='idle', signed=false
   const message={
     loading:['Đang tải cài đặt máy chủ…','Loading server settings…'],
-    readonly:['Chỉ xem · Chỉ chủ bot được bật hoặc tắt mô-đun.','View only · Only the bot owner can switch modules on or off.'],
+    readonly:['Chỉ xem trạng thái mô-đun của máy chủ.','View module status for this server.'],
     ready:['Chỉ áp dụng cho máy chủ đã chọn. Bot giữ cài đặt sau khi khởi động lại.','Changes apply only to this server and survive restarts.'],
     error:['Chưa tải được cài đặt. Hãy thử lại.','Could not load settings. Please retry.'],
     denied:['Bạn không còn quyền quản lý máy chủ này.','You no longer have Manage Server permission here.'],
@@ -30,7 +30,7 @@
     copy.textContent=id?t(...message[phase==='ready'&&modules[0]?.readOnly?'readonly':phase]):!signed?
       t('Đăng nhập Discord để chọn máy chủ bạn quản lý.','Sign in with Discord to choose a server you manage.'):
       !guilds.length?t('Không có máy chủ nào bạn quản lý đã cài Luma.','None of your managed servers have Luma installed.'):
-      t('Chọn máy chủ để xem trạng thái. Chỉ chủ bot được bật hoặc tắt mô-đun.','Select a server to view its status. Only the bot owner can change modules.')
+      t('Chọn máy chủ để xem trạng thái.','Select a server to view its status.')
   }
   function paint(){
     render()
