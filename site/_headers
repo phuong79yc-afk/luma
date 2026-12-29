@@ -2,3 +2,5 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'self'; img-src 'self' data: https://cdn.discordapp.com; frame-src https://oppo-a6t.tail8c718c.ts.net/bot/portal-api.html https://oppo-a6t.tail8c718c.ts.net/bot/api/luma/bridge; media-src 'self' https://oppo-a6t.tail8c718c.ts.net/bot/gioi-thieu/; style-src 'self' 'unsafe-inline'

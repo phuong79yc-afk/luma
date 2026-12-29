@@ -180,7 +180,7 @@ function signedIn(user){
  el('p',t('Bạn cần quyền Quản lý máy chủ và máy chủ đã cài Luma.','You need Manage Server permission on a server with Luma installed.')));
  const add=el('a',t('Thêm Luma','Add Luma'),'btn primary');add.href=$(integrated?'#overview a.primary':'header .add').href;empty.append(add);work.append(empty);
  notice('');updateNav();
- clearTimeout(expires);expires=setTimeout(()=>report(401),1800000);
+ clearTimeout(expires);expires=setTimeout(()=>report(401),900000);
  if(user.guilds.length===1){guild.selectedIndex=1;loadGuild()}
 }
 function clearUser(){

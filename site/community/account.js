@@ -50,6 +50,7 @@ async function callback() {
     if(!result.success||!result.user?.id)throw new Error();
     clearMember();
     sessionStorage.setItem('auth_token','member');
+    sessionStorage.setItem('luma.member.until',String(Date.now()+3600000));
     sessionStorage.setItem('user_data',JSON.stringify(result.user));
     if(result.user.guilds?.length)localStorage.setItem('bc_guild',result.user.guilds[0].id);
     identityUI.setEditor(null);

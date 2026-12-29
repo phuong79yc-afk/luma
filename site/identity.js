@@ -21,6 +21,17 @@
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('paused')
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
   const valid = user => user && typeof user.username==='string' && user.username && /^\d{1,21}$/.test(user.id)
+  let expiryTimer
+  function expireMember(){
+    clearTimeout(expiryTimer)
+    const until=Number(sessionStorage.getItem('luma.member.until'))
+    if(!until)return
+    if(until>Date.now()){expiryTimer=setTimeout(expireMember,Math.min(3600000,until-Date.now()+10));return}
+    for(const k of ['auth_token','user_data','luma.member.until'])sessionStorage.removeItem(k)
+    if(['profile','shop','quest'].includes(document.body?.dataset.page))location.reload()
+    else refresh()
+  }
+  window.addEventListener('pageshow',expireMember)
   function member(){
     try {
       if(!sessionStorage.getItem('auth_token'))return null
@@ -61,7 +72,7 @@
   }
   function setEditor(user){
     editor=user && valid({...user,username:user.name}) ?
-      {id:user.id, username:user.name, avatar:user.avatar, until:Date.now()+1800000} : null
+      {id:user.id, username:user.name, avatar:user.avatar, until:Date.now()+900000} : null
     try {
       if(editor)sessionStorage.setItem(managerKey,JSON.stringify(editor))
       else sessionStorage.removeItem(managerKey)
@@ -212,7 +223,7 @@
       method:'DELETE',headers:{Authorization:'Bearer '+admin}
     }))
     remove('sessionStorage',['dashboard_session','bc_login','return_to_dashboard','lumaProof',
-      'auth_token','user_data','discord_user',managerKey,resultKey])
+      'auth_token','user_data','luma.member.until','discord_user',managerKey,resultKey])
     remove('localStorage',['auth_token','user_data','discord_user','bc_guild'])
     editor=null
     refresh()

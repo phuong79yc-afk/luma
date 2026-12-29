@@ -25,6 +25,14 @@
  });
  window.lumaData=(url,options={})=>new Promise(resolve=>{
   if(top!==self||typeof url!=='string'||!url.startsWith('./api/'))return resolve(new Response('{}',{status:403}));
+  const route=url.slice(6);
+  if(route.startsWith('user/')||['auth/discord/callback','auth/verify','auth/signout'].includes(route)){
+    const {ticket,proof}=options.body?JSON.parse(options.body):{};
+    fetch('/member-session',{method:'POST',headers:{'Content-Type':'application/json','X-Luma':'member'},
+      body:JSON.stringify({path:route,ticket,proof}),credentials:'same-origin',cache:'no-store',redirect:'error',
+      signal:options.signal||AbortSignal.timeout(22000)}).then(resolve,()=>resolve(new Response('{}',{status:503})));
+    return;
+  }
   const id=++serial;
   const p={path:url.slice(6),body:options.body?JSON.parse(options.body):undefined};
   const expire=()=>p.resolve(503);
