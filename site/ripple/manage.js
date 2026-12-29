@@ -26,6 +26,7 @@ const integrated=!!document.getElementById('servers');
 const originAPI='https://oppo-a6t.tail8c718c.ts.net';
 const bridge=el('iframe'),requests=new Map();
 bridge.hidden=true;bridge.title='Luma API';
+let editorDeadline=0,editorPulse;
 let serial=0,connected=false,loadVersion=0,kind='welcome',config,expires;
 const feedback=$(integrated?'#server-notice':'#notice');
 const notice=m=>feedback.textContent=m;
@@ -180,10 +181,24 @@ function signedIn(user){
  el('p',t('Bạn cần quyền Quản lý máy chủ và máy chủ đã cài Luma.','You need Manage Server permission on a server with Luma installed.')));
  const add=el('a',t('Thêm Luma','Add Luma'),'btn primary');add.href=$(integrated?'#overview a.primary':'header .add').href;empty.append(add);work.append(empty);
  notice('');updateNav();
+ editorDeadline=Date.now()+900000;
  clearTimeout(expires);expires=setTimeout(()=>report(401),900000);
+ clearInterval(editorPulse);editorPulse=setInterval(checkEditor,30000);
  if(user.guilds.length===1){guild.selectedIndex=1;loadGuild()}
 }
+async function checkEditor(){
+ const deadline=editorDeadline;
+ if(!deadline)return;
+ if(Date.now()>=deadline)return report(401);
+ if(document.hidden)return;
+ try{
+  const r=await api('status',{checkEditor:true});
+  if(deadline===editorDeadline&&r.editorActive===false)report(401);
+ }catch{/* A temporary outage does not establish that the session ended. */}
+}
+document.addEventListener('visibilitychange',checkEditor);
 function clearUser(){
+ editorDeadline=0;clearInterval(editorPulse);
  window.lumaIdentity.setEditor(null);
  if(controls)controls.clear(true);
  clearTimeout(expires);loadVersion++;busy=false;

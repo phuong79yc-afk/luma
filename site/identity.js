@@ -22,16 +22,34 @@
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
   const valid = user => user && typeof user.username==='string' && user.username && /^\d{1,21}$/.test(user.id)
   let expiryTimer
-  function expireMember(){
+  function expireMember(force=false){
     clearTimeout(expiryTimer)
     const until=Number(sessionStorage.getItem('luma.member.until'))
     if(!until)return
-    if(until>Date.now()){expiryTimer=setTimeout(expireMember,Math.min(3600000,until-Date.now()+10));return}
+    if(force!==true && until>Date.now()){expiryTimer=setTimeout(expireMember,Math.min(3600000,until-Date.now()+10));return}
     for(const k of ['auth_token','user_data','luma.member.until'])sessionStorage.removeItem(k)
     if(['profile','shop','quest'].includes(document.body?.dataset.page))location.reload()
     else refresh()
   }
-  window.addEventListener('pageshow',expireMember)
+  let checkingMember=false
+  async function checkMember(){
+    expireMember()
+    const deadline=sessionStorage.getItem('luma.member.until')
+    if(!deadline || document.hidden || checkingMember || !window.lumaData || !member())return
+    checkingMember=true
+    try{
+      const res=await window.lumaData('./api/auth/verify',{method:'POST'})
+      if(sessionStorage.getItem('luma.member.until')!==deadline)return
+      if(res.status===401)return expireMember(true)
+      if(res.ok){
+        const data=await res.json()
+        if(sessionStorage.getItem('luma.member.until')===deadline && data.user?.id!==member()?.id)expireMember(true)
+      }
+    }catch{}finally{checkingMember=false}
+  }
+  window.addEventListener('pageshow',()=>expireMember())
+  document.addEventListener('visibilitychange',checkMember)
+  setInterval(checkMember,60000)
   function member(){
     try {
       if(!sessionStorage.getItem('auth_token'))return null
