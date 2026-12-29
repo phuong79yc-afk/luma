@@ -10,10 +10,10 @@
   let bridge, account='', phase='waiting', version=0
   const messages={
     waiting:['Đang kết nối với Luma…','Connecting to Luma…'],
-    guest:['Đăng nhập để quản lý từng máy chủ. Chỉ chủ bot được đổi cài đặt toàn bot.','Sign in to manage individual servers. Only the bot owner can make global changes.'],
+    guest:['Đăng nhập để xem trạng thái từng máy chủ. Chỉ chủ bot được bật hoặc tắt mô-đun.','Sign in to view server status. Only the bot owner can switch modules on or off.'],
     verifying:['Đang xác minh chủ ứng dụng trên Discord…','Verifying application ownership with Discord…'],
     owner:['Thay đổi áp dụng cho tất cả máy chủ và vẫn giữ sau khi bot khởi động lại.','Changes affect all servers and survive restarts.'],
-    denied:['Quyền quản lý máy chủ chỉ cho phép sửa cài đặt riêng của máy chủ.','Manage Server allows you to edit individual server settings only.'],
+    denied:['Chỉ chủ bot được bật hoặc tắt mô-đun, kể cả trên từng máy chủ.','Only the bot owner can change modules, including on individual servers.'],
     expired:['Phiên đã hết hạn. Đăng nhập lại để điều khiển mô-đun.','Session expired. Sign in again to manage modules.'],
     cancelled:['Bạn đã hủy xác minh. Chưa thay đổi mô-đun nào.','Verification cancelled. No modules were changed.'],
     error:['Không xác minh được quyền. Vui lòng thử lại.','Unable to verify access. Please try again.'],
@@ -38,7 +38,8 @@
         toggle.setAttribute('aria-describedby','scope-copy')
         continue
       }
-      toggle.setAttribute('aria-disabled',String(phase!=='owner'))
+      toggle.disabled=phase!=='owner'
+      toggle.setAttribute('aria-disabled',String(toggle.disabled))
       toggle.setAttribute('aria-describedby','module-access-note')
     }
   }
@@ -65,7 +66,7 @@
   }
   window.lumaModuleAccess={
     render,
-    authorized:()=>scopes.scoped()||phase==='owner',
+    authorized:()=>scopes.scoped()?scopes.rows()[0]?.readOnly===false:phase==='owner',
     bind(client){bridge=client;scopes.bind(client)},
     ready(supported,returnState){
       if(!supported)return set('offline')

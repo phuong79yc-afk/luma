@@ -172,6 +172,10 @@ function drawModules() {
     control.setAttribute('aria-checked',String(item.enabled));
     control.setAttribute('aria-label',label);
     control.title = (item.enabled ? 'Tắt ' : 'Bật ') + label;
+    if(item.readOnly){
+      control.disabled=true;
+      control.title=window.lumaLocale.dialog('Chỉ chủ bot được thay đổi','Only the bot owner can change this');
+    }
     if (item.locked) {
       control.disabled = true;
       control.title = window.lumaLocale.dialog('Đã tắt trên toàn bot','Disabled for all servers');
