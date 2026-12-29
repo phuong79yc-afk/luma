@@ -471,7 +471,7 @@
  "Đặt câu hỏi, tìm thông tin và trò chuyện với AI.": "Ask questions, find information and chat with AI.",
  "Xem lịch sử trò chuyện AI của bạn": "View your AI conversation history",
  "Xóa lịch sử trò chuyện AI đã lưu": "Clear saved AI chats",
- "Studio tạo ảnh AI FLUX.2 (tự dịch tiếng Việt, chọn model, phong cách & tỷ lệ)": "Create images with FLUX.2, automatic Vietnamese translation, model selection, styles and aspect ratios.",
+ "Studio tạo ảnh AI với tùy chọn phong cách, chất lượng và tỷ lệ ảnh": "Create AI images with your choice of style, quality and aspect ratio.",
  "Tạo phản hồi tự động": "Create an auto-reply",
  "Chỉnh sửa phản hồi tự động": "Edit an auto-reply",
  "Bật hoặc tắt phản hồi": "Enable or disable a reply",
