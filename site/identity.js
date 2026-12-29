@@ -132,13 +132,16 @@
       link.hidden=!!account
     }
     if(sidebar){
-      if(account){
-        sidebar.href='./profile.html'
-        sidebar.querySelector('.square').replaceChildren(image(account))
+      // A remembered portrait is not a live editor session.
+      const active=editor||account
+      if(active){
+        const profile=account && String(account.id)===String(active.id)
+        sidebar.href=profile?'./profile.html':'#servers'
+        sidebar.querySelector('.square').replaceChildren(image(active))
         const username=find('#user-name')
         username.translate=false
-        username.textContent=account.username
-        find('#user-role').textContent=label('profile')
+        username.textContent=active.username
+        find('#user-role').textContent=label(profile?'profile':'manager')
       }else if(sidebar.querySelector('.luma-photo')){
         sidebar.replaceChildren(...originalSidebar.cloneNode(true).childNodes)
         sidebar.href=originalSidebar.getAttribute('href')
