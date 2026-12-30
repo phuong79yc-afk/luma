@@ -1,0 +1,21 @@
+:root[data-theme=dark]{
+  --night:#18191e;--sheet:#18191e;--tile:#222329;--lift:#2c2e37;--rim:#343640;
+  --ink:#f3f4fa;--copy:#b3b6c4;--link:#adb5ff;--good:#60dfad;--bad:#ff95a0
+}
+:root{--radius:15px;--gap:16px;--pad:20px}
+[data-theme=dark] body #sidebar{background:#101115}
+[data-theme=dark] #sidebar nav a{color:var(--copy)}
+[data-theme=dark] #sidebar nav a:hover{background:var(--lift);color:var(--ink)}
+[data-theme=dark] body #sidebar nav a[aria-current]{background:#858aff20;color:var(--link)}
+#sidebar{gap:20px;padding:18px 14px;scrollbar-width:thin}
+#sidebar nav a{border-radius:8px;font-size:14px;min-height:40px;padding:9px 12px}
+#sidebar nav h2{font-size:11px;letter-spacing:.08em}
+#sidebar .brand img{height:36px;width:36px}
+.topbar{min-height:70px}
+.topbar h1{font-size:22px}
+[data-theme=dark] #servers{
+  --paper:var(--tile);--edge:var(--rim);--soft:var(--lift);--muted:var(--copy);
+  --accent:var(--link);--success:var(--good);--write:#1b1c22;--text:var(--ink)
+}
+#servers :is(.guild-session,.guild-tools,#editor){border-radius:14px;box-shadow:none}
+@media(max-width:640px){:root{--gap:12px;--pad:14px}.topbar h1{font-size:18px}}

@@ -104,6 +104,8 @@ $('#login').onclick=async()=>{
   if(new URL(url).origin!=='https://discord.com')throw 503;
   if(controls&&location.hash==='#modules')sessionStorage.setItem('luma.return.modules','1');
   else sessionStorage.removeItem('luma.return.modules');
+  if(serverTab && location.hash==='#servers')sessionStorage.setItem('luma.return.tool',kind);
+  else sessionStorage.removeItem('luma.return.tool');
   sessionStorage.setItem('lumaProof',proof);await window.lumaIdentity.wait();location.assign(url);
  }catch(e){window.lumaIdentity.stop();if(controls)controls.failed();report(e);$('#login').disabled=false}
 };
@@ -128,6 +130,9 @@ const pages={
  prefix:['tiger',t('Tiền tố lệnh','Command prefix')],
  channels:['koala',t('Kiểm tra kênh','Channel access')]
 };
+const requested=finish?sessionStorage.getItem('luma.return.tool'):new URLSearchParams(location.search).get('tool');
+if(finish)sessionStorage.removeItem('luma.return.tool');
+const initialTool=serverTab&&Object.hasOwn(pages,requested)?requested:'overview';
 const work=$('#editor');
 let demoMode=false,selected='',busy=false,dirty=false;
 function makeDemo(){
@@ -164,12 +169,12 @@ function leave(){
  return !busy&&(!dirty||confirm(window.lumaLocale.dialog('Bỏ thay đổi chưa lưu?','Discard unsaved changes?')));
 }
 function showDemo(){
- editedDemo.clear();demoMode=true;kind='overview';selected='';config=makeDemo();dirty=false;
+ editedDemo.clear();demoMode=true;kind=initialTool;selected='';config=makeDemo();dirty=false;
  guild.replaceChildren(new Option(t('Nhà của Mây','Cloud House'),'sample'));guild.disabled=true;
  $('#loginBox').hidden=false;$('#identity').hidden=true;work.hidden=false;draw();
 }
 function signedIn(user){
- demoMode=false;kind='overview';selected='';dirty=false;config=null;
+ demoMode=false;kind=initialTool;selected='';dirty=false;config=null;
  if(!integrated)$('#account').textContent='Dashboard';
  $('#username').textContent='@'+user.name;
  $('#loginBox').hidden=true;$('#identity').hidden=false;guild.disabled=false;
@@ -224,7 +229,7 @@ async function loadGuild(){
   config=r;notice('');draw();
  }catch(e){if(n===loadVersion){report(e);if(!demoMode)work.append(btn(t('Thử lại','Retry'),loadGuild))}}
 }
-guild.onchange=()=>{if(!leave()){guild.value=config?.guild||'';return}kind='overview';loadGuild()};
+guild.onchange=()=>{if(!leave()){guild.value=config?.guild||'';return}kind=config?'overview':initialTool;loadGuild()};
 function openPage(k,id=''){
  if(!config||!leave())return;
  selected=id;kind=k;dirty=false;notice('');draw();

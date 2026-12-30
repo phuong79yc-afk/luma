@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-default-theme="dark">
 <head>
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self';base-uri 'none';object-src 'none';form-action 'none';frame-src https://oppo-a6t.tail8c718c.ts.net/bot/portal-api.html;img-src 'self' data: https://cdn.discordapp.com;script-src 'self';connect-src 'self';style-src 'self' 'unsafe-inline'">
@@ -11,58 +11,130 @@
   <meta property="og:image" content="https://luma-bot.pages.dev/community/chibi-status.webp">
   <meta property="og:image:alt" content="Luma đeo tai nghe theo dõi tín hiệu trên máy tính">
   <link rel="icon" type="image/png" sizes="128x128" href="./luma-tab.png">
-  <link rel="stylesheet" href="./community/site.css">
   <script defer src="./identity.js?v=expiry92"></script>
   <script defer src="./icons.js"></script>
-  <script defer src="./community/shell.js?v=dash2"></script>
+  <script defer src="./community/console.js?v=1"></script>
   <script defer src="./community/modules.js"></script>
   <script defer src="./dashboard/monitor.js?v=palette25"></script>
-  <script defer src="./community/status.js?v=lang1"></script>
+  <script defer src="./community/status.js?v=console1"></script>
   <link rel="stylesheet" href="./theme.css?v=picker26">
-  <link rel="stylesheet" href="./community/chibi.css?v=13">
-  <script src="./theme.js?v=portrait1"></script>
+  <script defer src="./community/profile-draft.js?v=1"></script>
+  <script src="./theme.js?v=console1"></script>
   <script src="./language.js?v=lang1"></script>
   <link rel="stylesheet" href="./identity.css?v=1">
+  <link rel="stylesheet" href="./community/status.css?v=1">
 </head>
 <body data-page="status">
   <a class="skip" href="#main">Đến nội dung chính</a>
-  <header id="header"></header>
-  <main id="main" class="wrap">
-    <section class="mast service">
-      <div class="mast-copy">
-        <div class="live-label"><span class="lamp"></span>Trạng thái bot <span data-sample hidden>Dữ liệu mẫu</span></div>
-        <h1 id="health">Đang kiểm tra…</h1>
-        <div class="actions"><button class="btn soft" id="refresh"><svg><use href="#reload"/></svg>Làm mới</button><small id="updated"></small></div>
+  <aside id="rail" aria-label="Điều hướng chính">
+    <div class="rail-head">
+      <a class="wordmark" href="./" aria-label="Luma"><img src="./luma-tab.png" width="36" height="36" alt=""><span>Luma</span></a>
+      <button id="fold" type="button" aria-controls="rail-nav" aria-expanded="true" aria-label="Thu gọn menu" data-icon="panel"></button>
+    </div>
+    <nav id="rail-nav"></nav>
+    <div class="rail-end">
+      <a class="add-bot" href="https://discord.com/oauth2/authorize?client_id=1552573873034108978&amp;integration_type=0&amp;scope=bot+applications.commands&amp;permissions=274881432640" target="_blank" rel="noopener noreferrer"><i data-icon="plus"></i><span>Thêm vào Discord</span></a>
+      <a class="home-link" href="./"><i data-icon="home"></i><span>Về trang chủ</span></a>
+    </div>
+  </aside>
+  <button id="shade" aria-label="Đóng menu" tabindex="-1" hidden></button>
+  <div id="workspace">
+    <header id="header" class="topbar">
+      <button id="drawer" aria-expanded="false" aria-label="Mở menu" aria-controls="rail" data-icon="menu"></button>
+      <div class="trail"><img src="./luma-tab.png" width="26" height="26" alt=""><b>Luma</b><i data-icon="right"></i><h1 id="heading">Tổng quan</h1></div>
+      <div class="tools">
+        <span data-sample hidden>Dữ liệu mẫu</span>
+        <time id="clock" translate="no"></time>
+        <button id="refresh" aria-label="Làm mới" title="Làm mới" data-icon="refresh"></button>
+        <a class="user" href="./login.html" aria-label="Đăng nhập"></a>
       </div>
-      <div class="chibi-scene">
-        <img class="chibi-hero" src="./community/chibi-status.webp" width="840" height="672" alt="Luma đeo tai nghe theo dõi tín hiệu trên máy tính" fetchpriority="high">
-        <i aria-hidden="true"></i><i aria-hidden="true"></i>
-      </div>
-    </section>
-    <p class="alert" role="status" id="warning" hidden></p>
-    <div class="metrics" id="stats"></div>
-    <div class="health-grid">
-      <article class="card">
-        <div class="split"><h2>Độ trễ Discord</h2><select id="period" aria-label="Khoảng thời gian"><option value="5">5 phút qua</option><option value="15" selected>15 phút qua</option><option value="30">30 phút qua</option></select></div>
-        <div class="legend"><span id="average"></span><span id="peak"></span></div>
-        <div id="graph" tabindex="0" role="group" aria-label="Độ trễ theo thời gian. Dùng phím mũi tên để xem từng điểm.">
-          <canvas aria-hidden="true"></canvas><output hidden></output><p id="graph-empty">Đang nhận số liệu…</p>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="overview">
+        <div class="overview-top">
+          <article class="surface bot-card">
+            <div class="cover"><img src="./community/chibi-status.webp" alt="" fetchpriority="high"></div>
+            <div class="bot-details">
+              <img class="portrait" width="72" height="72" src="./luma-tab.png" alt="">
+              <div class="bot-title"><h2>Luma</h2><span class="app-badge">✓ APP</span></div>
+              <p class="health-line" role="status"><span id="health">Đang kiểm tra…</span></p>
+              <div class="sample-time"><span id="updated">Đang nhận số liệu…</span><span aria-hidden="true">·</span><span data-en="Every 20s">Mỗi 20 giây</span></div>
+            </div>
+          </article>
+          <div id="stats" aria-busy="true"></div>
         </div>
-      </article>
-      <article class="card"><h2>Kết nối</h2><div id="services"></div><a class="link" href="./dashboard-v2.html">Mở Dashboard <svg><use href="#external"/></svg></a></article>
-    </div>
-    <div class="toolbar"><h2>Mô-đun <span class="count" id="module-total"></span></h2>
-      <label class="search"><svg><use href="#search"/></svg><input type="search" id="q" aria-label="Tìm mô-đun" placeholder="Tìm mô-đun…"></label>
-      <select id="state" aria-label="Trạng thái mô-đun"><option value="all">Tất cả</option><option value="on">Đang bật</option><option value="off">Đã tắt</option></select>
-    </div>
-    <div id="modules"></div>
-    <noscript>Bật JavaScript để sử dụng các tính năng của Luma.</noscript>
-  </main>
-  <footer></footer>
-  <dialog aria-labelledby="modal-name">
-    <button class="round close" aria-label="Đóng"><svg><use href="#close"/></svg></button>
-    <div id="modal-body"></div>
-  </dialog>
-  <div id="toast" role="status"></div>
+        <p id="warning" role="status" hidden></p>
+        <section class="surface shortcuts">
+          <div class="section-head"><h2 data-en="Quick actions">Thao tác nhanh</h2>
+          <a href="./dashboard-v2.html#servers"><span data-en="Manage servers">Quản lý máy chủ</span><i data-icon="external"></i></a></div>
+          <div id="actions"></div>
+        </section>
+        <div id="monitoring">
+          <article class="surface latency">
+            <div class="section-head"><h2>Độ trễ Discord</h2><select id="period" aria-label="Khoảng thời gian"><option value="5">5 phút qua</option><option value="15" selected>15 phút qua</option><option value="30">30 phút qua</option></select></div>
+            <div class="legend"><span id="average"></span><span id="peak"></span></div>
+            <div id="graph" tabindex="0" role="group" aria-label="Độ trễ theo thời gian. Dùng phím mũi tên để xem từng điểm.">
+              <canvas aria-hidden="true"></canvas><output hidden></output><p id="graph-empty">Đang nhận số liệu…</p>
+            </div>
+          </article>
+          <article class="surface connections">
+            <h2 data-en="Service status">Tình trạng kết nối</h2>
+            <div id="services"></div>
+            <a class="manage" href="#modules"><span data-en="View modules">Xem mô-đun</span><i data-icon="right"></i></a>
+          </article>
+        </div>
+        <section id="history" class="surface">
+          <div class="section-head"><h2 data-en="Recent checks">Lịch sử kiểm tra</h2><span data-en="This session">Trong phiên này</span></div>
+          <div class="table-wrap"><table><thead><tr><th data-en="Time">Thời gian</th><th>Máy chủ web</th><th>Discord</th><th>Độ trễ</th></tr></thead><tbody id="samples"></tbody></table></div>
+        </section>
+        <section class="surface directory" id="modules">
+          <div class="section-head"><h2>Mô-đun <span id="module-total"></span></h2>
+            <label class="search-box"><i data-icon="search"></i><input type="search" id="q" aria-label="Tìm mô-đun" placeholder="Tìm mô-đun…"></label>
+            <select id="state" aria-label="Trạng thái mô-đun"><option value="all">Tất cả</option><option value="on">Đang bật</option><option value="off">Đã tắt</option></select>
+          </div>
+          <div id="module-list"></div>
+          <a class="manage" href="./dashboard-v2.html#modules"><span data-en="Manage modules">Quản lý mô-đun</span><i data-icon="external"></i></a>
+        </section>
+      </section>
+      <section id="studio" hidden>
+        <div class="section-head studio-heading">
+          <div><h2 data-en="Bot profile">Hồ sơ bot</h2><p data-en="Drafts stay in this browser. Changes are not sent to Discord.">Bản nháp lưu trên trình duyệt này, chưa áp dụng lên Discord.</p></div>
+          <div class="edits"><button id="reset" data-en="Reset">Đặt lại</button><button id="save" data-en="Save draft">Lưu bản nháp</button></div>
+        </div>
+        <div id="feedback" role="status"></div>
+        <div class="studio-grid">
+          <section class="surface form-block">
+            <h3 data-en="Information">Thông tin</h3>
+            <label for="display" data-en="Display name">Tên hiển thị</label>
+            <input id="display" maxlength="32" placeholder="Luma" autocomplete="off">
+            <label for="bio" data-en="About me">Giới thiệu</label>
+            <textarea id="bio" rows="6" maxlength="190" placeholder="Luma"></textarea><small id="limit-bio"></small>
+            <div id="uploads"></div>
+            <small data-en="PNG, JPG, GIF or WebP, up to 4 MB each.">PNG, JPG, GIF hoặc WebP, tối đa 4 MB mỗi ảnh.</small>
+          </section>
+          <section class="surface style-block">
+            <div class="section-head"><h3 data-en="Name style">Kiểu tên</h3><input type="checkbox" role="switch" id="styled" aria-label="Kiểu tên" checked></div>
+            <fieldset id="custom">
+              <legend data-en="Font">Phông chữ</legend><div id="fonts"></div>
+              <h4 data-en="Effect">Hiệu ứng</h4><div id="effects"></div>
+              <h4 data-en="Color">Màu sắc</h4><div id="colors"></div>
+            </fieldset>
+            <div class="message-demo"><img class="avatar" alt=""><div><strong class="styled" translate="no"></strong> <span class="app-badge">✓ APP</span><p data-en="Welcome to the server!">Chào mừng bạn đến máy chủ!</p></div></div>
+          </section>
+          <section class="surface profile-preview">
+            <div class="profile-media"><img class="banner" alt=""></div>
+            <div class="profile-copy">
+              <img class="avatar portrait" alt="">
+              <h3><span class="styled" translate="no"></span> <span class="app-badge">✓ APP</span></h3>
+              <p class="handle" translate="no">@luma</p>
+              <p id="preview-bio" translate="no"></p>
+              <h4>Lệnh</h4><div class="command-row"><code>/generator</code><code>/anti automod</code><code>/shop</code></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <noscript>Bật JavaScript để sử dụng các tính năng của Luma.</noscript>
+    </main>
+  </div>
 </body>
 </html>

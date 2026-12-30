@@ -1,0 +1,20 @@
+<svg width="720" height="280" viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#141c58"/><stop offset=".45" stop-color="#454ec1"/><stop offset=".8" stop-color="#c294ee"/><stop offset="1" stop-color="#ffc191"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fffbd7" stop-opacity=".75"/><stop offset="1" stop-color="#b3eaff" stop-opacity="0"/></radialGradient>
+    <path id="tree" d="M0-57-9-32H-5L-14-18H-9L-20-2H-2V5H3V-2H18L9-18H14L5-32H9Z"/>
+    <path id="star" fill="#fcf9df" d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z"/>
+    <pattern id="stars" width="147" height="83" patternUnits="userSpaceOnUse"><path stroke="#e8f0ff" stroke-width="2.5" stroke-linecap="round" d="M18 16h.5m43 18h.1m42-8h.3m-66 45h.1m101-14h.1m-49 9h1"/><circle cx="117" cy="50" r="1.6" fill="#fffbbd"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v280H0z"/>
+  <path fill="url(#stars)" d="M0 0h720v164H0z"/>
+  <circle cx="178" cy="102" r="133" fill="url(#halo)"/>
+  <circle cx="178" cy="102" r="42" fill="#fff7cd"/>
+  <path d="M68 131h54l14-8h41l12 5h81l19 8H51ZM231 86h48l18-8h39l23 8h41l16 6H210Z" fill="#fff3de" opacity=".38"/>
+  <use href="#star" x="71" y="54"/><use href="#star" x="363" y="115"/><use href="#star" x="261" y="34"/><use href="#star" x="616" y="48"/>
+  <path d="m317 62 116-42-111 46zM43 97l47-13-44 17z" fill="#c4eaff"/>
+  <path d="M0 118 55 156 71 150 128 181 153 174 187 191 244 161 271 171 356 128 409 147 472 122 628 185 720 95V280H0" fill="#7061bd"/>
+  <path d="m0 128 96 58 25-6 93 40 135-55 86 24 109-36 176 54v73H0" fill="#424693"/>
+  <path fill="#232963" d="m0 161 57 19 116 55 64-8 93-24 58-20 46 6 100 18 186-36v109H0"/>
+  <g fill="#151a49"><use href="#tree" transform="translate(28 247) scale(2.1)"/><use href="#tree" transform="translate(72 247) scale(1.51)"/><use href="#tree" x="102" y="244"/><use href="#tree" x="139" y="267"/><use href="#tree" x="332" y="242"/><use href="#tree" x="361" y="232"/><use href="#tree" transform="translate(387 231) scale(1.42)"/><use href="#tree" transform="translate(425 222) scale(1.85)"/><path d="M0 195 54 209 114 231 160 242 231 254 347 216 442 197 720 241V280H0Z"/></g>
+</svg>
